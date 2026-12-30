@@ -1,5 +1,5 @@
 translate = [
-  "MaxUint64", "MaxInt64", "MaxInt", "MinInt",
+  "MaxUint64", "MaxInt32", "MaxInt64", "MaxInt", "MinInt",
 
   # `Sqrt` (over the trusted `sqrt`, below), the bit casts (`unsafe` views of a float's bytes) and
   # the helpers of the software `sqrt`
