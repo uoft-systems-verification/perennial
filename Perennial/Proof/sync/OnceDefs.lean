@@ -12,8 +12,6 @@ pre-condition only once.
 
 It is valid to call `Once.Do(f)` with different values of `f`, but they must
 all satisfy `{P} #f #() {Q}`.
-
-The proofs of `Once` use later credits, so they are stated for `HasLC.hasLC`.
 -/
 module
 
@@ -34,7 +32,7 @@ namespace sync
 section wps
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
-variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : sync.Assumptions]
 
@@ -52,9 +50,10 @@ abbrev OnceLockInv (o : Loc) (P Q : IProp GF) : IProp GF :=
     "HPQ" ∷ (if done then Q else P))
 
 def isOnceDef (o : Loc) (P Q : IProp GF) : IProp GF :=
-  iprop("#Q_persistent" ∷ □ (Q -∗ □ Q) ∗
+  iprop(∃ γm : internal.sync.LockNames,
+    "#Q_persistent" ∷ □ (Q -∗ □ Q) ∗
     "#Qinv" ∷ inv nroot (OnceInv o Q) ∗
-    "#Hm" ∷ isMutex (OnceM (GF := GF) o) (OnceLockInv o P Q))
+    "#Hm" ∷ isMutex γm (OnceM (GF := GF) o) (OnceLockInv o P Q))
 @[irreducible] def isOnce (o : Loc) (P Q : IProp GF) : IProp GF := isOnceDef o P Q
 theorem isOnce_unseal : @isOnce = @isOnceDef := by funext; with_unfolding_all rfl
 
@@ -80,13 +79,14 @@ theorem init_Once (o : Loc) (P Q : IProp GF) (E : CoPset) [Persistent Q] :
   · simp only [sync.atomic.ownBool_unseal, sync.atomic.ownBoolDef]
     rw [← hz]; iexact done
   icases Hd with ⟨done1, done2⟩
-  imod init_Mutex (OnceLockInv o P Q) E (OnceM (GF := GF) o) $$ m [done2 HP] with #Hm
+  imod init_Mutex (OnceLockInv o P Q) E (OnceM (GF := GF) o) $$ m [done2 HP] with ⟨%γm, #Hm⟩
   · inext; unfold OnceLockInv; iexists false
     simp only [Bool.false_eq_true, ↓reduceIte]; iframe
   imod inv_alloc nroot E (OnceInv o Q) $$ [done1] with #Hinv
   · inext; unfold OnceInv; iexists false; iframe
     imodintro; iintro %h; cases h
   imodintro
+  iexists γm
   iframe #
   imodintro
   iintro #HQ

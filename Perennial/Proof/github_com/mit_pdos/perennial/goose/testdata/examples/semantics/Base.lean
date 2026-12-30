@@ -12,6 +12,10 @@ recovers a failed type assertion, which steps (by the method sets) to the run-ti
 `Panic "type assert failed"`, and a run-time panic is stuck in the model. In
 `testMethodSetUnnamedStruct`, a value of a struct type literal with fields does not step, and
 the method set of such a type is unconstrained (`docs/KNOWN_LIMITATIONS.md`, "Struct types").
+
+`testMethodValueNilPtr` and `testMethodValueNilEmbeddedPtr` (`method_values.go`) are not stated
+for the same reason as `testMethodSetAssertPanics`: they recover a nil dereference, which steps to
+the run-time panic `Panic "nil pointer dereference"`.
 -/
 module
 
@@ -71,10 +75,14 @@ end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 macro "wp_call_auto" : tactic =>
   `(tactic| first | (wp_func_call; wp_call) | (wp_method_call; wp_call) | wp_call)
 
+/-- Unroll the comparison of two arrays of a literal length (`go_eq_array`). -/
+macro "unroll_array_eq" : tactic =>
+  `(tactic| simp only [List.range, List.range.loop, List.foldl_cons, List.foldl_nil])
+
 /-- Repeatedly step calls, pure steps and anonymous allocations (`wp_alloc_anon`), deciding
-type-set memberships (`go_type_set`) as they appear. -/
+type-set memberships (`go_type_set`) and unrolling comparisons of arrays as they appear. -/
 macro "steps" : tactic =>
-  `(tactic| repeat (first | wp_call_auto | wp_auto | wp_alloc_anon | go_type_set))
+  `(tactic| repeat (first | wp_call_auto | wp_auto | wp_alloc_anon | go_type_set | unroll_array_eq))
 
 set_option hygiene false in
 /-- Start a `TestFunOk` proof, step through the

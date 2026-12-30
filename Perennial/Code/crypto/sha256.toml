@@ -1,0 +1,7 @@
+translate = ["!*", "New"]
+imports = ["!*", "crypto/internal/boring", "crypto/internal/fips140/sha256", "hash"]
+
+# Sum256 is the existing SHA-256 extension primitive (TrustedCode/crypto/sha256.lean).
+# init.0 registers New224 and New with crypto.RegisterHash. The crypto package
+# is outside the translation, so no translated client reads the registration.
+trusted = ["init.0", "Sum256"]

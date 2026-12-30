@@ -2,8 +2,11 @@
 module
 
 public import Perennial.Proof.ProofPrelude
-public import Perennial.ManualProof.bytes
 public import Perennial.GeneratedProof.errors
+public import Perennial.GeneratedProof.internal.bytealg
+public import Perennial.GeneratedProof.io
+public import Perennial.GeneratedProof.unicode
+public import Perennial.GeneratedProof.unicode.utf8
 public import Perennial.Golang.Theory
 public import Perennial.Code.bytes
 
@@ -81,7 +84,7 @@ noncomputable instance Buffer_access_load_lastRead (l : Loc) (v : bytes.Buffer) 
  by
   solve_pointsto_access_struct
 
-noncomputable instance Buffer_access_store_lastRead (l : Loc) (v : bytes.Buffer) (lastRead' : _root_.Perennial.bytes.readOp) :
+noncomputable instance Buffer_access_store_lastRead (l : Loc) (v : bytes.Buffer) (lastRead' : bytes.readOp) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef bytes.Buffer go!"lastRead" l) v.lastRead' (DFrac.own 1))
       (typedPointsto (structFieldRef bytes.Buffer go!"lastRead" l) lastRead' (DFrac.own 1))

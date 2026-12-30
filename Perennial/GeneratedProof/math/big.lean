@@ -2,9 +2,16 @@
 module
 
 public import Perennial.Proof.ProofPrelude
-public import Perennial.ManualProof.math.big
+public import Perennial.GeneratedProof.bytes
 public import Perennial.GeneratedProof.errors
 public import Perennial.GeneratedProof.fmt
+public import Perennial.GeneratedProof.internal.byteorder
+public import Perennial.GeneratedProof.math
+public import Perennial.GeneratedProof.math.bits
+public import Perennial.GeneratedProof.math.rand
+public import Perennial.GeneratedProof.slices
+public import Perennial.GeneratedProof.strings
+public import Perennial.GeneratedProof.sync
 public import Perennial.Golang.Theory
 public import Perennial.Code.math.big
 
@@ -127,7 +134,7 @@ noncomputable instance Float_access_load_mode (l : Loc) (v : math.big.Float) (dq
  by
   solve_pointsto_access_struct
 
-noncomputable instance Float_access_store_mode (l : Loc) (v : math.big.Float) (mode' : _root_.Perennial.math.big.RoundingMode) :
+noncomputable instance Float_access_store_mode (l : Loc) (v : math.big.Float) (mode' : math.big.RoundingMode) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Float go!"mode" l) v.mode' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Float go!"mode" l) mode' (DFrac.own 1))
@@ -143,7 +150,7 @@ noncomputable instance Float_access_load_acc (l : Loc) (v : math.big.Float) (dq 
  by
   solve_pointsto_access_struct
 
-noncomputable instance Float_access_store_acc (l : Loc) (v : math.big.Float) (acc' : _root_.Perennial.math.big.Accuracy) :
+noncomputable instance Float_access_store_acc (l : Loc) (v : math.big.Float) (acc' : math.big.Accuracy) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Float go!"acc" l) v.acc' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Float go!"acc" l) acc' (DFrac.own 1))
@@ -159,7 +166,7 @@ noncomputable instance Float_access_load_form (l : Loc) (v : math.big.Float) (dq
  by
   solve_pointsto_access_struct
 
-noncomputable instance Float_access_store_form (l : Loc) (v : math.big.Float) (form' : _root_.Perennial.math.big.form) :
+noncomputable instance Float_access_store_form (l : Loc) (v : math.big.Float) (form' : math.big.form) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Float go!"form" l) v.form' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Float go!"form" l) form' (DFrac.own 1))
@@ -191,7 +198,7 @@ noncomputable instance Float_access_load_mant (l : Loc) (v : math.big.Float) (dq
  by
   solve_pointsto_access_struct
 
-noncomputable instance Float_access_store_mant (l : Loc) (v : math.big.Float) (mant' : _root_.Perennial.math.big.nat) :
+noncomputable instance Float_access_store_mant (l : Loc) (v : math.big.Float) (mant' : math.big.nat) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Float go!"mant" l) v.mant' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Float go!"mant" l) mant' (DFrac.own 1))
@@ -304,7 +311,7 @@ noncomputable instance Int'_access_load_abs (l : Loc) (v : math.big.Int') (dq : 
  by
   solve_pointsto_access_struct
 
-noncomputable instance Int'_access_store_abs (l : Loc) (v : math.big.Int') (abs' : _root_.Perennial.math.big.nat) :
+noncomputable instance Int'_access_store_abs (l : Loc) (v : math.big.Int') (abs' : math.big.nat) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Int' go!"abs" l) v.abs' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Int' go!"abs" l) abs' (DFrac.own 1))
@@ -426,7 +433,7 @@ noncomputable instance divisor_access_load_bbb (l : Loc) (v : math.big.divisor) 
  by
   solve_pointsto_access_struct
 
-noncomputable instance divisor_access_store_bbb (l : Loc) (v : math.big.divisor) (bbb' : _root_.Perennial.math.big.nat) :
+noncomputable instance divisor_access_store_bbb (l : Loc) (v : math.big.divisor) (bbb' : math.big.nat) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.divisor go!"bbb" l) v.bbb' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.divisor go!"bbb" l) bbb' (DFrac.own 1))
@@ -499,7 +506,7 @@ noncomputable instance Rat_access_load_a (l : Loc) (v : math.big.Rat) (dq : DFra
  by
   solve_pointsto_access_struct
 
-noncomputable instance Rat_access_store_a (l : Loc) (v : math.big.Rat) (a' : _root_.Perennial.math.big.Int') :
+noncomputable instance Rat_access_store_a (l : Loc) (v : math.big.Rat) (a' : math.big.Int') :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Rat go!"a" l) v.a' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Rat go!"a" l) a' (DFrac.own 1))
@@ -515,7 +522,7 @@ noncomputable instance Rat_access_load_b (l : Loc) (v : math.big.Rat) (dq : DFra
  by
   solve_pointsto_access_struct
 
-noncomputable instance Rat_access_store_b (l : Loc) (v : math.big.Rat) (b' : _root_.Perennial.math.big.Int') :
+noncomputable instance Rat_access_store_b (l : Loc) (v : math.big.Rat) (b' : math.big.Int') :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef math.big.Rat go!"b" l) v.b' (DFrac.own 1))
       (typedPointsto (structFieldRef math.big.Rat go!"b" l) b' (DFrac.own 1))
@@ -525,6 +532,63 @@ noncomputable instance Rat_access_store_b (l : Loc) (v : math.big.Rat) (b' : _ro
 
 end def_
 end Rat
+
+namespace «struct#e2440350»
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : math.big.Assumptions]
+
+noncomputable instance «struct#e2440350_typed_pointsto» :
+    TypedPointsto (GF := GF) math.big.«struct#e2440350» where
+  typedPointstoDef l v dq := iprop(
+    "Mutex" ∷ typedPointsto (structFieldRef math.big.«struct#e2440350» go!"Mutex" l) v.Mutex' dq ∗
+    "table" ∷ typedPointsto (structFieldRef math.big.«struct#e2440350» go!"table" l) v.table' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance «struct#e2440350_into_val_typed» :
+    IntoValTypedUnderlying (GF := GF) math.big.«struct#e2440350» math.big.«struct#e2440350».underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance «struct#e2440350_access_load_Mutex» (l : Loc) (v : math.big.«struct#e2440350») (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"Mutex" l) v.Mutex' dq)
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"Mutex" l) v.Mutex' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance «struct#e2440350_access_store_Mutex» (l : Loc) (v : math.big.«struct#e2440350») (Mutex' : _root_.Perennial.sync.Mutex) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"Mutex" l) v.Mutex' (DFrac.own 1))
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"Mutex" l) Mutex' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Mutex' := Mutex' } : math.big.«struct#e2440350») (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance «struct#e2440350_access_load_table» (l : Loc) (v : math.big.«struct#e2440350») (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"table" l) v.table' dq)
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"table" l) v.table' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance «struct#e2440350_access_store_table» (l : Loc) (v : math.big.«struct#e2440350») (table' : (GoArray math.big.divisor 64)) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"table" l) v.table' (DFrac.own 1))
+      (typedPointsto (structFieldRef math.big.«struct#e2440350» go!"table" l) table' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with table' := table' } : math.big.«struct#e2440350») (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end «struct#e2440350»
 
 end math.big
 end

@@ -104,35 +104,35 @@ noncomputable def WalkDirFunc.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] WalkDirFunc.ty
 
-axiom ModeDir [GooseExts] [GoGlobalContext] : val
+opaque ModeDir [GooseExts] [GoGlobalContext] : val
 
-axiom ModeAppend [GooseExts] [GoGlobalContext] : val
+opaque ModeAppend [GooseExts] [GoGlobalContext] : val
 
-axiom ModeExclusive [GooseExts] [GoGlobalContext] : val
+opaque ModeExclusive [GooseExts] [GoGlobalContext] : val
 
-axiom ModeTemporary [GooseExts] [GoGlobalContext] : val
+opaque ModeTemporary [GooseExts] [GoGlobalContext] : val
 
-axiom ModeSymlink [GooseExts] [GoGlobalContext] : val
+opaque ModeSymlink [GooseExts] [GoGlobalContext] : val
 
-axiom ModeDevice [GooseExts] [GoGlobalContext] : val
+opaque ModeDevice [GooseExts] [GoGlobalContext] : val
 
-axiom ModeNamedPipe [GooseExts] [GoGlobalContext] : val
+opaque ModeNamedPipe [GooseExts] [GoGlobalContext] : val
 
-axiom ModeSocket [GooseExts] [GoGlobalContext] : val
+opaque ModeSocket [GooseExts] [GoGlobalContext] : val
 
-axiom ModeSetuid [GooseExts] [GoGlobalContext] : val
+opaque ModeSetuid [GooseExts] [GoGlobalContext] : val
 
-axiom ModeSetgid [GooseExts] [GoGlobalContext] : val
+opaque ModeSetgid [GooseExts] [GoGlobalContext] : val
 
-axiom ModeCharDevice [GooseExts] [GoGlobalContext] : val
+opaque ModeCharDevice [GooseExts] [GoGlobalContext] : val
 
-axiom ModeSticky [GooseExts] [GoGlobalContext] : val
+opaque ModeSticky [GooseExts] [GoGlobalContext] : val
 
-axiom ModeIrregular [GooseExts] [GoGlobalContext] : val
+opaque ModeIrregular [GooseExts] [GoGlobalContext] : val
 
-axiom ModeType [GooseExts] [GoGlobalContext] : val
+opaque ModeType [GooseExts] [GoGlobalContext] : val
 
-axiom ModePerm [GooseExts] [GoGlobalContext] : val
+opaque ModePerm [GooseExts] [GoGlobalContext] : val
 
 noncomputable def ErrInvalid [GooseExts] [GoGlobalContext] : GoString :=
   go!"io/fs.ErrInvalid"
@@ -522,7 +522,7 @@ attribute [instance] ReadDirFS.TypeAssumptions.underlying
 
 structure dirInfo [GooseExts] where
   mk ::
-  fileInfo' : _root_.Perennial.io.fs.FileInfo
+  fileInfo' : FileInfo
 
 noncomputable instance dirInfo.zero_val [GooseExts] : ZeroVal dirInfo :=
   ⟨dirInfo.mk zeroValDef⟩
@@ -544,7 +544,7 @@ class dirInfo.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   type_repr : go.TypeReprUnderlying dirInfo.underlying dirInfo
   underlying : go.UnderlyingDirectedEq dirInfo.ty dirInfo.underlying
   get_fileInfo : ∀ (x : dirInfo), go.IsGoStepPureDetTagged under (StructFieldGet dirInfo.underlying go!"fileInfo") #x (Val #(x.fileInfo'))
-  set_fileInfo : ∀ (x : dirInfo) (y : _root_.Perennial.io.fs.FileInfo), go.IsGoStepPureDetTagged under (StructFieldSet dirInfo.underlying go!"fileInfo") (PairV #x #y) (Val #(({ x with fileInfo' := y } : dirInfo)))
+  set_fileInfo : ∀ (x : dirInfo) (y : FileInfo), go.IsGoStepPureDetTagged under (StructFieldSet dirInfo.underlying go!"fileInfo") (PairV #x #y) (Val #(({ x with fileInfo' := y } : dirInfo)))
   method_set : go.MethodSetIs dirInfo.ty [(go!"Info", (some (go.signature.Signature [] false [FileInfo.ty, go.error]))), (go!"IsDir", (some (go.signature.Signature [] false [go.bool]))), (go!"Name", (some (go.signature.Signature [] false [go.string]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"Type", (some (go.signature.Signature [] false [FileMode.ty])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType dirInfo.ty) [(go!"Info", (some (go.signature.Signature [] false [FileInfo.ty, go.error]))), (go!"IsDir", (some (go.signature.Signature [] false [go.bool]))), (go!"Name", (some (go.signature.Signature [] false [go.string]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"Type", (some (go.signature.Signature [] false [FileMode.ty])))]
 
@@ -613,7 +613,7 @@ attribute [instance] SubFS.TypeAssumptions.underlying
 
 structure subFS [GooseExts] where
   mk ::
-  fsys' : _root_.Perennial.io.fs.FS
+  fsys' : FS
   dir' : GoString
 
 noncomputable instance subFS.zero_val [GooseExts] : ZeroVal subFS :=
@@ -637,7 +637,7 @@ class subFS.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   type_repr : go.TypeReprUnderlying subFS.underlying subFS
   underlying : go.UnderlyingDirectedEq subFS.ty subFS.underlying
   get_fsys : ∀ (x : subFS), go.IsGoStepPureDetTagged under (StructFieldGet subFS.underlying go!"fsys") #x (Val #(x.fsys'))
-  set_fsys : ∀ (x : subFS) (y : _root_.Perennial.io.fs.FS), go.IsGoStepPureDetTagged under (StructFieldSet subFS.underlying go!"fsys") (PairV #x #y) (Val #(({ x with fsys' := y } : subFS)))
+  set_fsys : ∀ (x : subFS) (y : FS), go.IsGoStepPureDetTagged under (StructFieldSet subFS.underlying go!"fsys") (PairV #x #y) (Val #(({ x with fsys' := y } : subFS)))
   get_dir : ∀ (x : subFS), go.IsGoStepPureDetTagged under (StructFieldGet subFS.underlying go!"dir") #x (Val #(x.dir'))
   set_dir : ∀ (x : subFS) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet subFS.underlying go!"dir") (PairV #x #y) (Val #(({ x with dir' := y } : subFS)))
   method_set : go.MethodSetIs subFS.ty []

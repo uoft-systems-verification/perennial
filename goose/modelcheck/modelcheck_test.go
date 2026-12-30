@@ -16,7 +16,7 @@ import (
 // TestCases checks that Assign and Range report exactly the lines of
 // testdata/cases marked "// want".
 func TestCases(t *testing.T) {
-	pkgs, err := packages.Load(util.NewPackageConfig(".", false), "./testdata/cases")
+	pkgs, err := packages.Load(util.NewPackageConfig(".", false, util.LoadOptions{}), "./testdata/cases")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -49,6 +49,7 @@ func TestCases(t *testing.T) {
 			}
 		}
 	}
+	locals := NewLocals(pkg.TypesInfo, pkg.Syntax)
 	for _, file := range pkg.Syntax {
 		ast.Inspect(file, func(n ast.Node) bool {
 			var at ast.Node
@@ -56,7 +57,7 @@ func TestCases(t *testing.T) {
 			var bad bool
 			switch s := n.(type) {
 			case *ast.AssignStmt:
-				at, msg, bad = Assign(pkg.TypesInfo, s)
+				at, msg, bad = Assign(pkg.TypesInfo, locals, s)
 			case *ast.RangeStmt:
 				at, msg, bad = Range(pkg.TypesInfo, s)
 			}

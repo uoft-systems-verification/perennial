@@ -27,11 +27,11 @@ technically defined as a special case for nil slices). A better source of what
 is safe and not is the implementation:
 https://cs.opensource.google/go/go/+/refs/tags/go1.25.4:src/internal/runtime/maps/map.go;l=831
 
-This corresponds: `k` is a safe map key iff `go_eq k k` is safe to execute.
-The latter is safe when
-  `#(interface.mk key_type k) =⟨go.any⟩ #(interface.mk key_type k)`
-is safe.
-
+`InternalMapCheckKey` is that check (`mapKeyError2`, and the hash itself): it visits every
+element of an array, every field of a struct and the dynamic value of an interface, whose dynamic
+type must be comparable. It does not stop early, as `==` does: a key with a part that cannot be
+hashed panics whatever its other parts are. A lookup or a delete checks the key of a nil or empty
+map too.
 `len_map` takes `[t ↓u go.MapType key_type elem_type]`, so `len` also unfolds
 at named map types.
 -/
@@ -151,6 +151,24 @@ namespace go
 section defs
 variable [GooseExts] [GoLocalContext] [GoGlobalContext]
 
+/-- The comparable types whose values have no parts that a map key's check visits: hashing one
+does not panic. -/
+class inductive IsFlatKey : go.GoType → Prop
+  | integer (t : go.GoType) [IsInteger t] : IsFlatKey t
+  | float32 : IsFlatKey go.float32
+  | float64 : IsFlatKey go.float64
+  | complex64 : IsFlatKey go.complex64
+  | complex128 : IsFlatKey go.complex128
+  | bool : IsFlatKey go.bool
+  | string : IsFlatKey go.string
+  | unsafePointer : IsFlatKey unsafe.Pointer
+  | pointer (t : go.GoType) : IsFlatKey (go.PointerType t)
+  | channel (dir : go.ChanDir) (t : go.GoType) : IsFlatKey (go.ChannelType dir t)
+
+attribute [instance] IsFlatKey.integer IsFlatKey.float32 IsFlatKey.float64 IsFlatKey.complex64
+  IsFlatKey.complex128 IsFlatKey.bool IsFlatKey.string IsFlatKey.unsafePointer IsFlatKey.pointer
+  IsFlatKey.channel
+
 class MapSemantics [GoSemanticsFunctions] : Prop where
   internal_map_lookup_step (key_type : go.GoType) (dv : val) (es : List map.Entry) (k : val) :
     go.IsGoStepPureDet (InternalMapLookup key_type) (PairV (map.mapV dv es) k)
@@ -185,8 +203,44 @@ class MapSemantics [GoSemanticsFunctions] : Prop where
           ) gl(return: (do: #())) ids)
   internal_map_make_step (v : val) :
     go.IsGoStepPureDet InternalMapMake v (Val (map.mapV v []))
-  internal_map_check_key_step (key_type : go.GoType) (k : val) :
-    ⟦InternalMapCheckKey key_type, k⟧ ⤳ (k =⟨key_type⟩ k)
+  /-- `maps.clone` (`runtime/map.go`'s `maps_clone`), on an interface holding a map: a new map
+  with the same entries, in an interface of the same dynamic type. A map is the cell holding its
+  entries, so the copy is a new cell holding the value read. Stuck on anything else (`maps.Clone`
+  passes only a non-nil map). A clone racing a write is stuck (`Read` is non-atomic), where Go
+  may throw "concurrent map clone and map write". -/
+  internal_map_clone_step {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type]
+    (l : Loc) :
+    ⟦InternalMapClone, #(interface.mkOk t #l)⟧ ⤳ (Convert t go.any (Alloc (Read #l)))
+  internal_map_check_key_flat {t t_under : go.GoType} [t ↓u t_under] [IsFlatKey t_under]
+    (k : val) : ⟦InternalMapCheckKey t, k⟧ ⤳ #()
+  internal_map_check_key_interface {t : go.GoType} {elems : List go.InterfaceElem}
+    [t ↓u go.InterfaceType elems] (i : GoInterface) :
+    ⟦InternalMapCheckKey t, #i⟧ ⤳
+    (match i with
+     | interface.nil => #()
+     | interface.ok i =>
+         gl(CheckComparable i.ty #() ;;
+          InternalMapCheckKey i.ty (Val i.v)))
+  /-- gc skips blank fields; here they are visited, and pass: a blank field always holds its zero
+  value (`isBlankField`, `composite_literal_struct`; Case 14 of the fix-semantics examples). -/
+  internal_map_check_key_struct {t : go.GoType} {fds fds_unsealed : List go.field_decl}
+    [t ↓u go.StructType fds] [fds =→ fds_unsealed] (k : val) :
+    ⟦InternalMapCheckKey t, k⟧ ⤳
+    (List.foldr (fun fd (rest : Expr) =>
+             let (field_name, field_type) :=
+               match fd with
+               | go.field_decl.Field n t _ => (n, t)
+               | go.field_decl.Embedded n t _ => (n, t)
+             gl(InternalMapCheckKey field_type
+                 (StructFieldGet (go.StructType fds) field_name k) ;; rest)
+      ) (#() : Expr) fds_unsealed)
+  internal_map_check_key_array {t elem_type : go.GoType} {n : Int}
+    [t ↓u go.ArrayType n elem_type] (k : val) :
+    ⟦InternalMapCheckKey t, k⟧ ⤳
+    (List.foldr (fun (j : Nat) (rest : Expr) =>
+             gl(InternalMapCheckKey elem_type
+                 (Index (go.ArrayType n elem_type) (k, #(W64 (j : Int)))) ;; rest)
+      ) (#() : Expr) (List.range n.toNat))
 
   -- special cases for equality
   is_go_op_go_equals_map_nil_l (kt vt : go.GoType) (s : GoMap) :
@@ -194,22 +248,30 @@ class MapSemantics [GoSemanticsFunctions] : Prop where
   is_go_op_go_equals_map_nil_r (kt vt : go.GoType) (s : GoMap) :
     ⟦GoOp GoEquals (go.MapType kt vt), (#s, #map.nil)⟧ ⤳[under] #(decide (s = map.nil))
 
-  clear_map (key_type elem_type : go.GoType) :
-    FuncUnfold go.clear [go.MapType key_type elem_type]
-    (λ: "m", Store "m" (Read
-               (FuncResolve go.make1 [go.MapType key_type elem_type] #() #())) : val)
-  delete_map (key_type elem_type : go.GoType) :
-    FuncUnfold go.delete [go.MapType key_type elem_type]
+  clear_map {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
+    FuncUnfold go.clear [t]
+    (λ: "m",
+       if: "m" =⟨go.MapType key_type elem_type⟩ #map.nil then #()
+       else Store "m" (Read (FuncResolve go.make1 [go.MapType key_type elem_type] #() #())) : val)
+  /-- Go's `delete` works on any type whose underlying type is a map, so (like
+  `len_map`) this takes `[t ↓u go.MapType key_type elem_type]` rather than only a
+  literal `go.MapType key_type elem_type`; otherwise `delete(m, k)` would be stuck
+  when `m` has a named map type (`type S map[K]struct{}`). -/
+  delete_map {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
+    FuncUnfold go.delete [t]
     (λ: "m" "k",
        InternalMapCheckKey key_type "k" ;;
-       Store "m" (InternalMapDelete key_type (Read "m", "k")) : val)
-  make2_map (key_type elem_type : go.GoType) :
-    FuncUnfold go.make2 [go.MapType key_type elem_type]
+       if: "m" =⟨go.MapType key_type elem_type⟩ #map.nil then #()
+       else Store "m" (InternalMapDelete key_type (Read "m", "k")) : val)
+  /-- Applies at any type whose underlying type is a map. -/
+  make2_map {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
+    FuncUnfold go.make2 [t]
     (λ: "len",
        Alloc (InternalMapMake (GoZeroVal elem_type #())) : val)
-  make1_map (key_type elem_type : go.GoType) :
-    FuncUnfold go.make1 [go.MapType key_type elem_type]
-    (λ: <>, FuncResolve go.make2 [go.MapType key_type elem_type] #() #(W64 0) : val)
+  /-- Applies at any type whose underlying type is a map. -/
+  make1_map {t key_type elem_type : go.GoType} [t ↓u go.MapType key_type elem_type] :
+    FuncUnfold go.make1 [t]
+    (λ: <>, FuncResolve go.make2 [t] #() #(W64 0) : val)
   /-- Go's `len` works on any type whose underlying type is a map, so (like
   `len_slice`/`len_chan`) this takes `[t ↓u go.MapType key_type elem_type]`
   rather than only a literal `go.MapType key_type elem_type`; otherwise `len(m)`
@@ -250,13 +312,16 @@ class MapSemantics [GoSemanticsFunctions] : Prop where
 attribute [instance] MapSemantics.internal_map_lookup_step
   MapSemantics.internal_map_insert_step MapSemantics.internal_map_delete_step
   MapSemantics.internal_map_lookup_id_step MapSemantics.internal_map_length_step
-  MapSemantics.internal_map_make_step MapSemantics.internal_map_check_key_step
+  MapSemantics.internal_map_make_step MapSemantics.internal_map_check_key_flat
+  MapSemantics.internal_map_check_key_interface MapSemantics.internal_map_check_key_struct
+  MapSemantics.internal_map_check_key_array MapSemantics.internal_map_clone_step
   MapSemantics.is_go_op_go_equals_map_nil_l MapSemantics.is_go_op_go_equals_map_nil_r
   MapSemantics.clear_map MapSemantics.delete_map MapSemantics.make2_map MapSemantics.make1_map
   MapSemantics.len_map MapSemantics.composite_literal_map
 export MapSemantics (internal_map_lookup_step internal_map_insert_step internal_map_delete_step
   internal_map_lookup_id_step internal_map_length_step internal_map_for_range_step
-  internal_map_make_step internal_map_check_key_step
+  internal_map_make_step internal_map_check_key_flat internal_map_check_key_interface
+  internal_map_check_key_struct internal_map_check_key_array internal_map_clone_step
   is_go_op_go_equals_map_nil_l is_go_op_go_equals_map_nil_r
   clear_map delete_map make2_map make1_map len_map composite_literal_map)
 

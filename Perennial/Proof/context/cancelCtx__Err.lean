@@ -28,11 +28,11 @@ variable [package_sem : context.Assumptions]
 theorem context.cancelCtx.Err.wp_proof
     (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
     (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG)) :
-    context.cancelCtx.Err.spec (GF := GF) (hG := hG) := fun c γ P cl => by
-  have wp_err_Load := wp_err_Load_of wp_VLoad
+    context.cancelCtx.Err.spec (GF := GF) (hG := hG) := fun c γ P X cl => by
+  have wp_err_Load := wp_err_LoadX_of wp_VLoad
   wp_start as ⟨#Hc, Hcl⟩
   wp_auto
-  wp_apply wp_err_Load c γ P cl $$ [$Hc $Hcl] as %e ⟨%hcl, He⟩
+  wp_apply wp_err_Load c γ P X cl $$ [$Hc $Hcl] as %e ⟨%hcl, He⟩
   by_cases he : e = interface.nil
   · subst he
     wp_auto
@@ -41,7 +41,7 @@ theorem context.cancelCtx.Err.wp_proof
     · ipureintro; exact hcl
     · itrivial
   · simp only [he, ↓reduceIte]
-    icases He with ⟨%ht, #Hp, #Hclosed⟩
+    icases He with ⟨%ht, #Hce, #Hp, #Hclosed⟩
     cases e with
     | nil => exact absurd rfl he
     | ok ii =>
@@ -60,7 +60,10 @@ theorem context.cancelCtx.Err.wp_proof
     isplitl []
     · ipureintro; intro _; exact he
     · simp only [he, ↓reduceIte, isTypedErr]
-      iframe #; ipureintro; exact ht
+      isplitl []; · ipureintro; exact ht
+      isplitl []; · iexact Hce
+      isplitl []; · imodintro; iexact Hp
+      iexact Hclosed
 
 end proof
 

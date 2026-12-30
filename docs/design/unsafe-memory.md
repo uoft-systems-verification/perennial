@@ -22,7 +22,8 @@
   with the changes of section 6.
 - **Out of scope:** the mmap'd file (`db.data`); section 8 says what its FFI
   will need.
-- **Platform:** gc for linux/amd64, built without `checkptr`, which `-race`,
+- **Platform:** gc for linux/amd64, the platform the whole model assumes
+  (`README.md`, "Platform"; `maxAddr = 2^47` fails elsewhere), built without `checkptr`, which `-race`,
   `-msan` and `-asan` turn on. checkptr panics on some conversions that R3
   allows.
 - **Out-of-memory** is outside the model, as it already is. A 2^48-byte
@@ -316,6 +317,28 @@ statement `lhs = rhs` where:
     exempt: its base is the embedded pointer, which the expression does
     not name, so `e.A = e.B` with `A` and `B` promoted through two
     different embedded pointers of `e` is reported.
+  - **Reslices of one slice.** The two bases may also be different
+    variables of slice type, or of a type parameter that only slice types
+    satisfy, when both lead to one slice variable: a variable declared by
+    `y := x[a:b]`, `y := x[a:b:c]` or `var y = x[a:b]`, with `x` a slice
+    variable, leads to `x`, and so on through any number of reslices. Every
+    variable on the way, the last one included, must hold one value from its
+    declaration on:
+    - it is a parameter, a receiver, or declared by `:=` or `var` in a
+      function. A package variable (any function can assign it), a named
+      result (`return` assigns it), a range variable and the variable of a
+      type switch are not accepted;
+    - nothing else in its function assigns it: no assignment (nested function
+      literals included), no `for _, y = range`;
+    - its address is not taken, by `&y` or by a call of a method with a
+      pointer receiver. `&y[0]` is the address of an element, and is allowed.
+
+    Then both slices are views of the one array at the value of the last
+    variable, at the same element type and so the same element size, and they
+    start a whole number of elements apart. Two elements are the same
+    element or disjoint, and the argument for one base applies. This covers
+    `s[k] = s2[k2]` with `s2 := s[k:]`, in `slices.Compact`. `goose/modelcheck/testdata/cases`
+    has accepted and rejected statements for the conditions.
 
 It checks each pair of a multiple assignment. That is conservative: gc may
 copy a pair directly when it finds that no earlier assignment of the
@@ -632,12 +655,12 @@ are stuck or vacuous.
 
 **Packages bbolt needs:**
 - **(bbolt) `sync.Pool`** (`db.go:140, 290-294, 1169`, `tx.go:588`): done.
-  The real one is stuck under R3; `Get` and `Put` are modelled
-  (`TrustedCode/sync.lean`) with the Go model `goose/model/pool`, a
-  mutex-protected multiset kept in the pool's field `local`, and proved
+  The real one is stuck under R3; `Get` and `Put` are a Go model
+  (`goose/model/overlay/sync/pool.go`), a mutex-protected multiset kept in the
+  pool's field `local`, and proved
   (`Proof/sync/Pool__Get.lean`, `isPool` in `Proof/sync/PoolDefs.lean`).
   - `Put(nil)` does nothing.
-  - `Put(x)` adds `x` or drops it, chosen by `primitive.RandomUint64`.
+  - `Put(x)` adds `x` or drops it, chosen by `gomodel.Choose`.
   - `Get` either removes and returns some element, or returns `p.New()`
     (`nil` only when `New` is nil), even when the multiset is not empty.
 
@@ -851,7 +874,10 @@ One past-the-end pointer is unavoidable: `s[len(s):]` of a full slice. It
 is allowed only inside a capacity-0 slice, where nothing reads or converts
 it. gc does not advance that pointer, so its value is unrelated to the
 model's. That is why:
-- `unsafe.SliceData` and slice-to-`*[0]T` conversions must be stuck on it;
+- slice-to-`*[0]T` conversions must be stuck on it, and `unsafe.SliceData` must not return
+  it: of a capacity-0 slice it returns an arbitrary non-nil address
+  (`unsafe.Semantics.slice_data_unfold`), which covers gc's (the backing array's, or
+  `runtime.zerobase`);
 - bbolt's `UnsafeByteSlice` becomes `unsafe.Slice(...)[i:j:j]` rather than
   `unsafe.Add(base, offset+i)`. The latter points one past the end for an
   empty value at the very end of an exactly sized inline bucket.

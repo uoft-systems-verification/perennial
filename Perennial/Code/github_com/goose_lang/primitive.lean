@@ -61,7 +61,7 @@ noncomputable def NewProph [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable instance info' : PkgInfo pkg_id.github_com.goose_lang.primitive where
   pkgImportedPkgs := []
 
-axiom «_».init [GooseExts] [GoGlobalContext] : val
+opaque «_».init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -111,12 +111,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ProphId_instance : ProphId.TypeAssumptions
   RandomUint64_unfold : FuncUnfold RandomUint64 [] RandomUint64.impl
   Assume_unfold : FuncUnfold Assume [] Assume.impl
+  Assert_unfold : FuncUnfold Assert [] Assert.impl
   NewProph_unfold : FuncUnfold NewProph [] NewProph.impl
 
 attribute [instance] Assumptions.Mutex_instance
   Assumptions.ProphId_instance
   Assumptions.RandomUint64_unfold
   Assumptions.Assume_unfold
+  Assumptions.Assert_unfold
   Assumptions.NewProph_unfold
 
 end github_com.goose_lang.primitive

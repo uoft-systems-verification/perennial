@@ -43,6 +43,38 @@ func (suite *GoTestSuite) TestAnonStructArray() {
 	suite.Equal(true, testAnonStructArray())
 }
 
+func (suite *GoTestSuite) TestAnonStructTagged() {
+	suite.Equal(true, testAnonStructTagged())
+}
+
+func (suite *GoTestSuite) TestAnonStructTagTypesEqual() {
+	suite.Equal(true, testAnonStructTagTypesEqual())
+}
+
+func (suite *GoTestSuite) TestArrayCompare() {
+	suite.Equal(true, testArrayCompare())
+}
+
+func (suite *GoTestSuite) TestArrayCompareElems() {
+	suite.Equal(true, testArrayCompareElems())
+}
+
+func (suite *GoTestSuite) TestArrayCompareEmpty() {
+	suite.Equal(true, testArrayCompareEmpty())
+}
+
+func (suite *GoTestSuite) TestArrayCompareInterfaceElems() {
+	suite.Equal(true, testArrayCompareInterfaceElems())
+}
+
+func (suite *GoTestSuite) TestArrayCompareStops() {
+	suite.Equal(true, testArrayCompareStops())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareArray() {
+	suite.Equal(true, testInterfaceCompareArray())
+}
+
 func (suite *GoTestSuite) TestRangeArray() {
 	suite.Equal(true, testRangeArray())
 }
@@ -79,6 +111,14 @@ func (suite *GoTestSuite) TestSliceArrayPointer() {
 	suite.Equal(true, testSliceArrayPointer())
 }
 
+func (suite *GoTestSuite) TestSelectSendInterface() {
+	suite.Equal(true, testSelectSendInterface())
+}
+
+func (suite *GoTestSuite) TestRangeAssignInterface() {
+	suite.Equal(true, testRangeAssignInterface())
+}
+
 func (suite *GoTestSuite) TestBlankFieldEq() {
 	suite.Equal(true, testBlankFieldEq())
 }
@@ -111,6 +151,10 @@ func (suite *GoTestSuite) TestMinGeneric() {
 	suite.Equal(true, testMinGeneric())
 }
 
+func (suite *GoTestSuite) TestPrintBuiltins() {
+	suite.Equal(true, testPrintBuiltins())
+}
+
 func (suite *GoTestSuite) TestClosureBasic() {
 	suite.Equal(true, testClosureBasic())
 }
@@ -133,6 +177,18 @@ func (suite *GoTestSuite) TestCompareLT() {
 
 func (suite *GoTestSuite) TestCompareLE() {
 	suite.Equal(true, testCompareLE())
+}
+
+func (suite *GoTestSuite) TestTypeSwitchComplex() {
+	suite.Equal(true, testTypeSwitchComplex())
+}
+
+func (suite *GoTestSuite) TestAssertComplexFails() {
+	suite.Equal(true, testAssertComplexFails())
+}
+
+func (suite *GoTestSuite) TestComplexZeroValue() {
+	suite.Equal(true, testComplexZeroValue())
 }
 
 func (suite *GoTestSuite) TestConstantCalls() {
@@ -163,6 +219,18 @@ func (suite *GoTestSuite) TestBreakTypeSwitch() {
 	suite.Equal(true, testBreakTypeSwitch())
 }
 
+func (suite *GoTestSuite) TestTypeSwitchLastType() {
+	suite.Equal(true, testTypeSwitchLastType())
+}
+
+func (suite *GoTestSuite) TestTypeSwitchDefaultVar() {
+	suite.Equal(true, testTypeSwitchDefaultVar())
+}
+
+func (suite *GoTestSuite) TestTypeSwitchDefaultShadow() {
+	suite.Equal(true, testTypeSwitchDefaultShadow())
+}
+
 func (suite *GoTestSuite) TestBreakSelect() {
 	suite.Equal(true, testBreakSelect())
 }
@@ -177,6 +245,54 @@ func (suite *GoTestSuite) TestStringToBytesEmptyNonNil() {
 
 func (suite *GoTestSuite) TestByteSliceToString() {
 	suite.Equal(true, testByteSliceToString())
+}
+
+func (suite *GoTestSuite) TestByteToString() {
+	suite.Equal(true, testByteToString())
+}
+
+func (suite *GoTestSuite) TestRuneToString() {
+	suite.Equal(true, testRuneToString())
+}
+
+func (suite *GoTestSuite) TestUntypedRuneConst() {
+	suite.Equal(true, testUntypedRuneConst())
+}
+
+func (suite *GoTestSuite) TestNegUnderflowConstIsPosZero() {
+	suite.Equal(true, testNegUnderflowConstIsPosZero())
+}
+
+func (suite *GoTestSuite) TestFloat32ConstRoundsOnce() {
+	suite.Equal(true, testFloat32ConstRoundsOnce())
+}
+
+func (suite *GoTestSuite) TestUntypedFloatConstAtTypeParam() {
+	suite.Equal(true, testUntypedFloatConstAtTypeParam())
+}
+
+func (suite *GoTestSuite) TestUntypedFloatConvertAtTypeParam() {
+	suite.Equal(true, testUntypedFloatConvertAtTypeParam())
+}
+
+func (suite *GoTestSuite) TestUntypedFloatConstToInt() {
+	suite.Equal(true, testUntypedFloatConstToInt())
+}
+
+func (suite *GoTestSuite) TestFloat64ConstExprIsConst() {
+	suite.Equal(true, testFloat64ConstExprIsConst())
+}
+
+func (suite *GoTestSuite) TestUntypedIntToFloat64() {
+	suite.Equal(true, testUntypedIntToFloat64())
+}
+
+func (suite *GoTestSuite) TestIntToFloat32() {
+	suite.Equal(true, testIntToFloat32())
+}
+
+func (suite *GoTestSuite) TestIntToFloat64() {
+	suite.Equal(true, testIntToFloat64())
 }
 
 func (suite *GoTestSuite) TestCopySimple() {
@@ -227,8 +343,44 @@ func (suite *GoTestSuite) TestSelectSendOrder() {
 	suite.Equal(true, testSelectSendOrder())
 }
 
+func (suite *GoTestSuite) TestOpAssignArrayIndexOnce() {
+	suite.Equal(true, testOpAssignArrayIndexOnce())
+}
+
+func (suite *GoTestSuite) TestIncArrayIndexOnce() {
+	suite.Equal(true, testIncArrayIndexOnce())
+}
+
+func (suite *GoTestSuite) TestShiftAssignSliceIndexOnce() {
+	suite.Equal(true, testShiftAssignSliceIndexOnce())
+}
+
+func (suite *GoTestSuite) TestDecSliceIndexOnce() {
+	suite.Equal(true, testDecSliceIndexOnce())
+}
+
+func (suite *GoTestSuite) TestOpAssignMapKeyOnce() {
+	suite.Equal(true, testOpAssignMapKeyOnce())
+}
+
+func (suite *GoTestSuite) TestIncMapKeyOnce() {
+	suite.Equal(true, testIncMapKeyOnce())
+}
+
+func (suite *GoTestSuite) TestOpAssignPointerOnce() {
+	suite.Equal(true, testOpAssignPointerOnce())
+}
+
+func (suite *GoTestSuite) TestIncFieldPointerOnce() {
+	suite.Equal(true, testIncFieldPointerOnce())
+}
+
 func (suite *GoTestSuite) TestFirstClassFunction() {
 	suite.Equal(true, testFirstClassFunction())
+}
+
+func (suite *GoTestSuite) TestFloatIncDec() {
+	suite.Equal(true, testFloatIncDec())
 }
 
 func (suite *GoTestSuite) TestFunctionOrdering() {
@@ -237,6 +389,50 @@ func (suite *GoTestSuite) TestFunctionOrdering() {
 
 func (suite *GoTestSuite) TestArgumentOrder() {
 	suite.Equal(true, failing_testArgumentOrder())
+}
+
+func (suite *GoTestSuite) TestGenericBlankParams() {
+	suite.Equal(true, testGenericBlankParams())
+}
+
+func (suite *GoTestSuite) TestGenericBlankParamsDistinct() {
+	suite.Equal(true, testGenericBlankParamsDistinct())
+}
+
+func (suite *GoTestSuite) TestGenericBlankReceiver() {
+	suite.Equal(true, testGenericBlankReceiver())
+}
+
+func (suite *GoTestSuite) TestGenericCapturedParams() {
+	suite.Equal(true, testGenericCapturedParams())
+}
+
+func (suite *GoTestSuite) TestGenericCapturedParamsDistinct() {
+	suite.Equal(true, testGenericCapturedParamsDistinct())
+}
+
+func (suite *GoTestSuite) TestGenericToInterface() {
+	suite.Equal(true, testGenericToInterface())
+}
+
+func (suite *GoTestSuite) TestGenericToInterfaceLiteralClosure() {
+	suite.Equal(true, testGenericToInterfaceLiteralClosure())
+}
+
+func (suite *GoTestSuite) TestGenericConvertTypeParams() {
+	suite.Equal(true, testGenericConvertTypeParams())
+}
+
+func (suite *GoTestSuite) TestComparableInterface() {
+	suite.Equal(true, testComparableInterface())
+}
+
+func (suite *GoTestSuite) TestGenericRenamedParams() {
+	suite.Equal(true, testGenericRenamedParams())
+}
+
+func (suite *GoTestSuite) TestGenericRenamedParamsDistinct() {
+	suite.Equal(true, testGenericRenamedParamsDistinct())
 }
 
 func (suite *GoTestSuite) TestInitOrder() {
@@ -261,6 +457,26 @@ func (suite *GoTestSuite) TestU32NewtypeLen() {
 
 func (suite *GoTestSuite) TestUint32Untyped() {
 	suite.Equal(true, testUint32Untyped())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareStruct() {
+	suite.Equal(true, testInterfaceCompareStruct())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareNested() {
+	suite.Equal(true, testInterfaceCompareNested())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareArrayField() {
+	suite.Equal(true, testInterfaceCompareArrayField())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareUnsafePointer() {
+	suite.Equal(true, testInterfaceCompareUnsafePointer())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareUncomparableOtherType() {
+	suite.Equal(true, testInterfaceCompareUncomparableOtherType())
 }
 
 func (suite *GoTestSuite) TestBasicInterface() {
@@ -327,12 +543,88 @@ func (suite *GoTestSuite) TestDowncastInterface() {
 	suite.Equal(true, testDowncastInterface())
 }
 
+func (suite *GoTestSuite) TestLabeledContinue() {
+	suite.Equal(true, testLabeledContinue())
+}
+
+func (suite *GoTestSuite) TestLabeledBreak() {
+	suite.Equal(true, testLabeledBreak())
+}
+
+func (suite *GoTestSuite) TestBreakLoopFromSwitch() {
+	suite.Equal(true, testBreakLoopFromSwitch())
+}
+
+func (suite *GoTestSuite) TestContinueNestedSwitch() {
+	suite.Equal(true, testContinueNestedSwitch())
+}
+
+func (suite *GoTestSuite) TestLabeledSwitch() {
+	suite.Equal(true, testLabeledSwitch())
+}
+
+func (suite *GoTestSuite) TestLabeledSelect() {
+	suite.Equal(true, testLabeledSelect())
+}
+
+func (suite *GoTestSuite) TestLabeledTypeSwitch() {
+	suite.Equal(true, testLabeledTypeSwitch())
+}
+
+func (suite *GoTestSuite) TestRangeSliceLabeled() {
+	suite.Equal(true, testRangeSliceLabeled())
+}
+
+func (suite *GoTestSuite) TestRangeMapLabeled() {
+	suite.Equal(true, testRangeMapLabeled())
+}
+
+func (suite *GoTestSuite) TestRangeMapBreakLabeled() {
+	suite.Equal(true, testRangeMapBreakLabeled())
+}
+
+func (suite *GoTestSuite) TestRangeIntLabeled() {
+	suite.Equal(true, testRangeIntLabeled())
+}
+
+func (suite *GoTestSuite) TestRangeFuncLabeled() {
+	suite.Equal(true, testRangeFuncLabeled())
+}
+
+func (suite *GoTestSuite) TestBreakThroughRangeFunc() {
+	suite.Equal(true, testBreakThroughRangeFunc())
+}
+
+func (suite *GoTestSuite) TestReturnInLabeledLoop() {
+	suite.Equal(true, testReturnInLabeledLoop())
+}
+
+func (suite *GoTestSuite) TestClosureAcrossContinue() {
+	suite.Equal(true, testClosureAcrossContinue())
+}
+
+func (suite *GoTestSuite) TestSameLabelNested() {
+	suite.Equal(true, testSameLabelNested())
+}
+
+func (suite *GoTestSuite) TestCountPairs() {
+	suite.Equal(true, testCountPairs())
+}
+
+func (suite *GoTestSuite) TestMiniPrintf() {
+	suite.Equal(true, testMiniPrintf())
+}
+
 func (suite *GoTestSuite) TestLocalTypeNameShadow() {
 	suite.Equal(true, testLocalTypeNameShadow())
 }
 
 func (suite *GoTestSuite) TestsUseLocks() {
 	suite.Equal(true, testsUseLocks())
+}
+
+func (suite *GoTestSuite) TestMutexLiteral() {
+	suite.Equal(true, testMutexLiteral())
 }
 
 func (suite *GoTestSuite) TestStandardForLoop() {
@@ -415,12 +707,48 @@ func (suite *GoTestSuite) TestLoopVarCapture() {
 	suite.Equal(true, testLoopVarCapture())
 }
 
+func (suite *GoTestSuite) TestLoopVarSelectDefine() {
+	suite.Equal(true, testLoopVarSelectDefine())
+}
+
+func (suite *GoTestSuite) TestLoopVarSelectAssign() {
+	suite.Equal(true, testLoopVarSelectAssign())
+}
+
+func (suite *GoTestSuite) TestRangeVarSelectClosure() {
+	suite.Equal(true, testRangeVarSelectClosure())
+}
+
+func (suite *GoTestSuite) TestLoopVarSelectNested() {
+	suite.Equal(true, testLoopVarSelectNested())
+}
+
+func (suite *GoTestSuite) TestMapKeyParts() {
+	suite.Equal(true, testMapKeyParts())
+}
+
+func (suite *GoTestSuite) TestMapKeyMissing() {
+	suite.Equal(true, testMapKeyMissing())
+}
+
+func (suite *GoTestSuite) TestMapKeyBlankField() {
+	suite.Equal(true, testMapKeyBlankField())
+}
+
 func (suite *GoTestSuite) TestIterateMap() {
 	suite.Equal(true, testIterateMap())
 }
 
 func (suite *GoTestSuite) TestMapSize() {
 	suite.Equal(true, testMapSize())
+}
+
+func (suite *GoTestSuite) TestMapLiteralStructKey() {
+	suite.Equal(true, testMapLiteralStructKey())
+}
+
+func (suite *GoTestSuite) TestMapLiteralEvalOrder() {
+	suite.Equal(true, testMapLiteralEvalOrder())
 }
 
 func (suite *GoTestSuite) TestMethodSetValueReceiver() {
@@ -501,6 +829,70 @@ func (suite *GoTestSuite) TestMethodSetAssertPanics() {
 
 func (suite *GoTestSuite) TestMethodSetRenamedParams() {
 	suite.Equal(true, testMethodSetRenamedParams())
+}
+
+func (suite *GoTestSuite) TestMethodValueVar() {
+	suite.Equal(true, testMethodValueVar())
+}
+
+func (suite *GoTestSuite) TestMethodValuePtr() {
+	suite.Equal(true, testMethodValuePtr())
+}
+
+func (suite *GoTestSuite) TestMethodValuePtrMethod() {
+	suite.Equal(true, testMethodValuePtrMethod())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbedded() {
+	suite.Equal(true, testMethodValueEmbedded())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbeddedPtr() {
+	suite.Equal(true, testMethodValueEmbeddedPtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbeddedInterface() {
+	suite.Equal(true, testMethodValueEmbeddedInterface())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbeddedNested() {
+	suite.Equal(true, testMethodValueEmbeddedNested())
+}
+
+func (suite *GoTestSuite) TestMethodValueInterfacePtr() {
+	suite.Equal(true, testMethodValueInterfacePtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueNotAddressable() {
+	suite.Equal(true, testMethodValueNotAddressable())
+}
+
+func (suite *GoTestSuite) TestMethodValueAlias() {
+	suite.Equal(true, testMethodValueAlias())
+}
+
+func (suite *GoTestSuite) TestMethodValueDefer() {
+	suite.Equal(true, testMethodValueDefer())
+}
+
+func (suite *GoTestSuite) TestMethodValueDeferEmbeddedPtr() {
+	suite.Equal(true, testMethodValueDeferEmbeddedPtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueGo() {
+	suite.Equal(true, testMethodValueGo())
+}
+
+func (suite *GoTestSuite) TestMethodValueRange() {
+	suite.Equal(true, testMethodValueRange())
+}
+
+func (suite *GoTestSuite) TestMethodValueNilPtr() {
+	suite.Equal(true, testMethodValueNilPtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueNilEmbeddedPtr() {
+	suite.Equal(true, testMethodValueNilEmbeddedPtr())
 }
 
 func (suite *GoTestSuite) TestAssignTwo() {
@@ -605,6 +997,10 @@ func (suite *GoTestSuite) TestManyParentheses() {
 
 func (suite *GoTestSuite) TestPlusTimes() {
 	suite.Equal(true, testPlusTimes())
+}
+
+func (suite *GoTestSuite) TestRecoverPanicNil() {
+	suite.Equal(true, testRecoverPanicNil())
 }
 
 func (suite *GoTestSuite) TestOrCompareSimple() {
@@ -747,6 +1143,50 @@ func (suite *GoTestSuite) TestCatchTwoDeep() {
 	suite.Equal(true, testCatchTwoDeep())
 }
 
+func (suite *GoTestSuite) TestMethodRecover() {
+	suite.Equal(true, testMethodRecover())
+}
+
+func (suite *GoTestSuite) TestTopRecover() {
+	suite.Equal(true, testTopRecover())
+}
+
+func (suite *GoTestSuite) TestRepanic() {
+	suite.Equal(true, testRepanic())
+}
+
+func (suite *GoTestSuite) TestTwoCells() {
+	suite.Equal(true, testTwoCells())
+}
+
+func (suite *GoTestSuite) TestRecoverNotPanicking() {
+	suite.Equal(true, testRecoverNotPanicking())
+}
+
+func (suite *GoTestSuite) TestOuterSeenByLiteral() {
+	suite.Equal(true, testOuterSeenByLiteral())
+}
+
+func (suite *GoTestSuite) TestDefersOnlyRecovering() {
+	suite.Equal(true, testDefersOnlyRecovering())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultFirst() {
+	suite.Equal(true, testSelectDefaultFirst())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultMiddle() {
+	suite.Equal(true, testSelectDefaultMiddle())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultMiddleSends() {
+	suite.Equal(true, testSelectDefaultMiddleSends())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultNested() {
+	suite.Equal(true, testSelectDefaultNested())
+}
+
 func (suite *GoTestSuite) TestShortcircuitAndTF() {
 	suite.Equal(true, testShortcircuitAndTF())
 }
@@ -827,6 +1267,26 @@ func (suite *GoTestSuite) TestCopyGenericBytes() {
 	suite.Equal(true, testCopyGenericBytes())
 }
 
+func (suite *GoTestSuite) TestIndexGenericBytes() {
+	suite.Equal(true, testIndexGenericBytes())
+}
+
+func (suite *GoTestSuite) TestIndexGenericNamedBytes() {
+	suite.Equal(true, testIndexGenericNamedBytes())
+}
+
+func (suite *GoTestSuite) TestIndexGenericString() {
+	suite.Equal(true, testIndexGenericString())
+}
+
+func (suite *GoTestSuite) TestSliceNonIntBounds() {
+	suite.Equal(true, testSliceNonIntBounds())
+}
+
+func (suite *GoTestSuite) TestCopyThroughReslice() {
+	suite.Equal(true, testCopyThroughReslice())
+}
+
 func (suite *GoTestSuite) TestFooBarMutation() {
 	suite.Equal(true, testFooBarMutation())
 }
@@ -897,6 +1357,42 @@ func (suite *GoTestSuite) TestDefinedStrTypesEqual() {
 
 func (suite *GoTestSuite) TestListTypesEqual() {
 	suite.Equal(true, testListTypesEqual())
+}
+
+func (suite *GoTestSuite) TestUnaryPlusInt() {
+	suite.Equal(true, testUnaryPlusInt())
+}
+
+func (suite *GoTestSuite) TestUnaryPlusUntypedAndNamed() {
+	suite.Equal(true, testUnaryPlusUntypedAndNamed())
+}
+
+func (suite *GoTestSuite) TestUnaryPlusFloat() {
+	suite.Equal(true, testUnaryPlusFloat())
+}
+
+func (suite *GoTestSuite) TestUnsafeSliceData() {
+	suite.Equal(true, testUnsafeSliceData())
+}
+
+func (suite *GoTestSuite) TestUnsafeString() {
+	suite.Equal(true, testUnsafeString())
+}
+
+func (suite *GoTestSuite) TestUntypedComplement() {
+	suite.Equal(true, testUntypedComplement())
+}
+
+func (suite *GoTestSuite) TestUntypedComplementLarge() {
+	suite.Equal(true, testUntypedComplementLarge())
+}
+
+func (suite *GoTestSuite) TestUntypedComplementMask() {
+	suite.Equal(true, testUntypedComplementMask())
+}
+
+func (suite *GoTestSuite) TestTypedComplement() {
+	suite.Equal(true, testTypedComplement())
 }
 
 func (suite *GoTestSuite) TestVariadicCall() {

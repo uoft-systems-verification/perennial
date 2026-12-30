@@ -171,3 +171,56 @@ func testCopyGenericBytes() bool {
 	n := copyBytesOrString(b, []byte("cd"))
 	return n == 2 && string(b) == "cd"
 }
+
+func indexBytesOrString[S ~[]byte | ~string](s S, i int) byte {
+	return s[i]
+}
+
+type indexNamedBytes []byte
+
+func testIndexGenericBytes() bool {
+	b := make([]byte, 3)
+	b[1] = 20
+	return indexBytesOrString(b, 1) == 20 && b[1] == 20
+}
+
+func testIndexGenericNamedBytes() bool {
+	b := make(indexNamedBytes, 3)
+	b[2] = 30
+	return indexBytesOrString(b, 2) == 30
+}
+
+func testIndexGenericString() bool {
+	return indexBytesOrString("abc", 0) == 'a' && indexBytesOrString("abc", 2) == 'c'
+}
+
+func testSliceNonIntBounds() bool {
+	x := make([]byte, uint32(6), uint8(8))
+	var lo uint32 = 1
+	var hi int8 = 4
+	var max uint16 = 7
+	y := x[lo:hi]
+	z := x[lo:hi:max]
+	s := "hello"[lo:hi]
+	a := [5]uint64{1, 2, 3, 4, 5}
+	w := a[lo:]
+	return len(x) == 6 && cap(x) == 8 && len(y) == 3 && cap(y) == 7 &&
+		cap(z) == 6 && s == "ell" && len(w) == 4 && w[0] == 2
+}
+
+type wideElem struct{ a, b, c, d uint64 }
+
+func moveThroughReslice[S ~[]E, E any](s S) {
+	s2 := s[1:]
+	s[0] = s2[1]
+	s2[0], s[2] = s[0], s2[0]
+}
+
+func testCopyThroughReslice() bool {
+	x := wideElem{1, 2, 3, 4}
+	y := wideElem{5, 6, 7, 8}
+	z := wideElem{9, 10, 11, 12}
+	s := []wideElem{x, y, z}
+	moveThroughReslice(s)
+	return s[0] == z && s[1] == z && s[2] == y
+}

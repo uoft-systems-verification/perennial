@@ -2,6 +2,8 @@
 module
 
 public import Perennial.Code.errors
+public import Perennial.Code.internal.gomodel
+public import Perennial.Code.sync.atomic
 public import Perennial.Golang.Defn
 public import Perennial.TrustedCode.time
 
@@ -137,150 +139,155 @@ noncomputable def dataIO.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] dataIO.ty
 
-axiom Layout [GooseExts] [GoGlobalContext] : val
+opaque Layout [GooseExts] [GoGlobalContext] : val
 
-axiom ANSIC [GooseExts] [GoGlobalContext] : val
+opaque ANSIC [GooseExts] [GoGlobalContext] : val
 
-axiom UnixDate [GooseExts] [GoGlobalContext] : val
+opaque UnixDate [GooseExts] [GoGlobalContext] : val
 
-axiom RubyDate [GooseExts] [GoGlobalContext] : val
+opaque RubyDate [GooseExts] [GoGlobalContext] : val
 
-axiom RFC822 [GooseExts] [GoGlobalContext] : val
+opaque RFC822 [GooseExts] [GoGlobalContext] : val
 
-axiom RFC822Z [GooseExts] [GoGlobalContext] : val
+opaque RFC822Z [GooseExts] [GoGlobalContext] : val
 
-axiom RFC850 [GooseExts] [GoGlobalContext] : val
+opaque RFC850 [GooseExts] [GoGlobalContext] : val
 
-axiom RFC1123 [GooseExts] [GoGlobalContext] : val
+opaque RFC1123 [GooseExts] [GoGlobalContext] : val
 
-axiom RFC1123Z [GooseExts] [GoGlobalContext] : val
+opaque RFC1123Z [GooseExts] [GoGlobalContext] : val
 
-axiom RFC3339 [GooseExts] [GoGlobalContext] : val
+opaque RFC3339 [GooseExts] [GoGlobalContext] : val
 
-axiom RFC3339Nano [GooseExts] [GoGlobalContext] : val
+opaque RFC3339Nano [GooseExts] [GoGlobalContext] : val
 
-axiom Kitchen [GooseExts] [GoGlobalContext] : val
+opaque Kitchen [GooseExts] [GoGlobalContext] : val
 
-axiom Stamp [GooseExts] [GoGlobalContext] : val
+opaque Stamp [GooseExts] [GoGlobalContext] : val
 
-axiom StampMilli [GooseExts] [GoGlobalContext] : val
+opaque StampMilli [GooseExts] [GoGlobalContext] : val
 
-axiom StampMicro [GooseExts] [GoGlobalContext] : val
+opaque StampMicro [GooseExts] [GoGlobalContext] : val
 
-axiom StampNano [GooseExts] [GoGlobalContext] : val
+opaque StampNano [GooseExts] [GoGlobalContext] : val
 
-axiom DateTime [GooseExts] [GoGlobalContext] : val
+opaque DateTime [GooseExts] [GoGlobalContext] : val
 
-axiom DateOnly [GooseExts] [GoGlobalContext] : val
+opaque DateOnly [GooseExts] [GoGlobalContext] : val
 
-axiom TimeOnly [GooseExts] [GoGlobalContext] : val
+opaque TimeOnly [GooseExts] [GoGlobalContext] : val
 
-axiom stdLongMonth [GooseExts] [GoGlobalContext] : val
+opaque stdLongMonth [GooseExts] [GoGlobalContext] : val
 
-axiom stdMonth [GooseExts] [GoGlobalContext] : val
+opaque stdMonth [GooseExts] [GoGlobalContext] : val
 
-axiom stdNumMonth [GooseExts] [GoGlobalContext] : val
+opaque stdNumMonth [GooseExts] [GoGlobalContext] : val
 
 /-- "01" -/
 @[reducible] noncomputable def stdZeroMonth [GooseExts] [GoGlobalContext] : val :=
   #(260 : Int)
 
-axiom stdLongWeekDay [GooseExts] [GoGlobalContext] : val
+opaque stdLongWeekDay [GooseExts] [GoGlobalContext] : val
 
-axiom stdWeekDay [GooseExts] [GoGlobalContext] : val
+opaque stdWeekDay [GooseExts] [GoGlobalContext] : val
 
-axiom stdDay [GooseExts] [GoGlobalContext] : val
+opaque stdDay [GooseExts] [GoGlobalContext] : val
 
-axiom stdUnderDay [GooseExts] [GoGlobalContext] : val
+opaque stdUnderDay [GooseExts] [GoGlobalContext] : val
 
 /-- "02" -/
 @[reducible] noncomputable def stdZeroDay [GooseExts] [GoGlobalContext] : val :=
   #(265 : Int)
 
-axiom stdUnderYearDay [GooseExts] [GoGlobalContext] : val
+opaque stdUnderYearDay [GooseExts] [GoGlobalContext] : val
 
-axiom stdZeroYearDay [GooseExts] [GoGlobalContext] : val
+opaque stdZeroYearDay [GooseExts] [GoGlobalContext] : val
 
-axiom stdHour [GooseExts] [GoGlobalContext] : val
+opaque stdHour [GooseExts] [GoGlobalContext] : val
 
-axiom stdHour12 [GooseExts] [GoGlobalContext] : val
+opaque stdHour12 [GooseExts] [GoGlobalContext] : val
 
 /-- "03" -/
 @[reducible] noncomputable def stdZeroHour12 [GooseExts] [GoGlobalContext] : val :=
   #(1038 : Int)
 
-axiom stdMinute [GooseExts] [GoGlobalContext] : val
+opaque stdMinute [GooseExts] [GoGlobalContext] : val
 
 /-- "04" -/
 @[reducible] noncomputable def stdZeroMinute [GooseExts] [GoGlobalContext] : val :=
   #(1040 : Int)
 
-axiom stdSecond [GooseExts] [GoGlobalContext] : val
+opaque stdSecond [GooseExts] [GoGlobalContext] : val
 
 /-- "05" -/
 @[reducible] noncomputable def stdZeroSecond [GooseExts] [GoGlobalContext] : val :=
   #(1042 : Int)
 
-axiom stdLongYear [GooseExts] [GoGlobalContext] : val
+opaque stdLongYear [GooseExts] [GoGlobalContext] : val
 
 /-- "06" -/
 @[reducible] noncomputable def stdYear [GooseExts] [GoGlobalContext] : val :=
   #(276 : Int)
 
-axiom stdPM [GooseExts] [GoGlobalContext] : val
+opaque stdPM [GooseExts] [GoGlobalContext] : val
 
-axiom stdpm [GooseExts] [GoGlobalContext] : val
+opaque stdpm [GooseExts] [GoGlobalContext] : val
 
-axiom stdTZ [GooseExts] [GoGlobalContext] : val
+opaque stdTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdISO8601TZ [GooseExts] [GoGlobalContext] : val
+opaque stdISO8601TZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdISO8601SecondsTZ [GooseExts] [GoGlobalContext] : val
+opaque stdISO8601SecondsTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdISO8601ShortTZ [GooseExts] [GoGlobalContext] : val
+opaque stdISO8601ShortTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdISO8601ColonTZ [GooseExts] [GoGlobalContext] : val
+opaque stdISO8601ColonTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdISO8601ColonSecondsTZ [GooseExts] [GoGlobalContext] : val
+opaque stdISO8601ColonSecondsTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdNumTZ [GooseExts] [GoGlobalContext] : val
+opaque stdNumTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdNumSecondsTz [GooseExts] [GoGlobalContext] : val
+opaque stdNumSecondsTz [GooseExts] [GoGlobalContext] : val
 
-axiom stdNumShortTZ [GooseExts] [GoGlobalContext] : val
+opaque stdNumShortTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdNumColonTZ [GooseExts] [GoGlobalContext] : val
+opaque stdNumColonTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdNumColonSecondsTZ [GooseExts] [GoGlobalContext] : val
+opaque stdNumColonSecondsTZ [GooseExts] [GoGlobalContext] : val
 
-axiom stdFracSecond0 [GooseExts] [GoGlobalContext] : val
+opaque stdFracSecond0 [GooseExts] [GoGlobalContext] : val
 
-axiom stdFracSecond9 [GooseExts] [GoGlobalContext] : val
+opaque stdFracSecond9 [GooseExts] [GoGlobalContext] : val
 
-axiom stdNeedDate [GooseExts] [GoGlobalContext] : val
+opaque stdNeedDate [GooseExts] [GoGlobalContext] : val
 
-axiom stdNeedYday [GooseExts] [GoGlobalContext] : val
+opaque stdNeedYday [GooseExts] [GoGlobalContext] : val
 
-axiom stdNeedClock [GooseExts] [GoGlobalContext] : val
+opaque stdNeedClock [GooseExts] [GoGlobalContext] : val
 
-axiom stdArgShift [GooseExts] [GoGlobalContext] : val
+opaque stdArgShift [GooseExts] [GoGlobalContext] : val
 
-axiom stdSeparatorShift [GooseExts] [GoGlobalContext] : val
+opaque stdSeparatorShift [GooseExts] [GoGlobalContext] : val
 
-axiom stdMask [GooseExts] [GoGlobalContext] : val
+opaque stdMask [GooseExts] [GoGlobalContext] : val
 
-axiom lowerhex [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def lowerhex [GooseExts] [GoGlobalContext] : val :=
+  #(go!"0123456789abcdef")
 
-axiom runeSelf [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def runeSelf [GooseExts] [GoGlobalContext] : val :=
+  #(128 : Int)
 
-axiom runeError [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def runeError [GooseExts] [GoGlobalContext] : val :=
+  #(65533 : Int)
 
 @[reducible] noncomputable def hasMonotonic [GooseExts] [GoGlobalContext] : val :=
   #(9223372036854775808 : Int)
 
-axiom maxWall [GooseExts] [GoGlobalContext] : val
+opaque maxWall [GooseExts] [GoGlobalContext] : val
 
-axiom minWall [GooseExts] [GoGlobalContext] : val
+/-- year 1885 -/
+@[reducible] noncomputable def minWall [GooseExts] [GoGlobalContext] : val :=
+  #(W64 59453308800)
 
 @[reducible] noncomputable def nsecMask [GooseExts] [GoGlobalContext] : val :=
   #(1073741823 : Int)
@@ -288,72 +295,73 @@ axiom minWall [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def nsecShift [GooseExts] [GoGlobalContext] : val :=
   #(30 : Int)
 
-axiom January [GooseExts] [GoGlobalContext] : val
+opaque January [GooseExts] [GoGlobalContext] : val
 
-axiom February [GooseExts] [GoGlobalContext] : val
+opaque February [GooseExts] [GoGlobalContext] : val
 
-axiom March [GooseExts] [GoGlobalContext] : val
+opaque March [GooseExts] [GoGlobalContext] : val
 
-axiom April [GooseExts] [GoGlobalContext] : val
+opaque April [GooseExts] [GoGlobalContext] : val
 
-axiom May [GooseExts] [GoGlobalContext] : val
+opaque May [GooseExts] [GoGlobalContext] : val
 
-axiom June [GooseExts] [GoGlobalContext] : val
+opaque June [GooseExts] [GoGlobalContext] : val
 
-axiom July [GooseExts] [GoGlobalContext] : val
+opaque July [GooseExts] [GoGlobalContext] : val
 
-axiom August [GooseExts] [GoGlobalContext] : val
+opaque August [GooseExts] [GoGlobalContext] : val
 
-axiom September [GooseExts] [GoGlobalContext] : val
+opaque September [GooseExts] [GoGlobalContext] : val
 
-axiom October [GooseExts] [GoGlobalContext] : val
+opaque October [GooseExts] [GoGlobalContext] : val
 
-axiom November [GooseExts] [GoGlobalContext] : val
+opaque November [GooseExts] [GoGlobalContext] : val
 
-axiom December [GooseExts] [GoGlobalContext] : val
+opaque December [GooseExts] [GoGlobalContext] : val
 
-axiom Sunday [GooseExts] [GoGlobalContext] : val
+opaque Sunday [GooseExts] [GoGlobalContext] : val
 
-axiom Monday [GooseExts] [GoGlobalContext] : val
+opaque Monday [GooseExts] [GoGlobalContext] : val
 
-axiom Tuesday [GooseExts] [GoGlobalContext] : val
+opaque Tuesday [GooseExts] [GoGlobalContext] : val
 
-axiom Wednesday [GooseExts] [GoGlobalContext] : val
+opaque Wednesday [GooseExts] [GoGlobalContext] : val
 
-axiom Thursday [GooseExts] [GoGlobalContext] : val
+opaque Thursday [GooseExts] [GoGlobalContext] : val
 
-axiom Friday [GooseExts] [GoGlobalContext] : val
+opaque Friday [GooseExts] [GoGlobalContext] : val
 
-axiom Saturday [GooseExts] [GoGlobalContext] : val
+opaque Saturday [GooseExts] [GoGlobalContext] : val
 
-axiom secondsPerMinute [GooseExts] [GoGlobalContext] : val
+opaque secondsPerMinute [GooseExts] [GoGlobalContext] : val
 
-axiom secondsPerHour [GooseExts] [GoGlobalContext] : val
+opaque secondsPerHour [GooseExts] [GoGlobalContext] : val
 
-axiom secondsPerDay [GooseExts] [GoGlobalContext] : val
+opaque secondsPerDay [GooseExts] [GoGlobalContext] : val
 
-axiom secondsPerWeek [GooseExts] [GoGlobalContext] : val
+opaque secondsPerWeek [GooseExts] [GoGlobalContext] : val
 
-axiom daysPer400Years [GooseExts] [GoGlobalContext] : val
+opaque daysPer400Years [GooseExts] [GoGlobalContext] : val
 
-axiom marchThruDecember [GooseExts] [GoGlobalContext] : val
+opaque marchThruDecember [GooseExts] [GoGlobalContext] : val
 
-axiom absoluteYears [GooseExts] [GoGlobalContext] : val
+opaque absoluteYears [GooseExts] [GoGlobalContext] : val
 
-axiom internalYear [GooseExts] [GoGlobalContext] : val
+opaque internalYear [GooseExts] [GoGlobalContext] : val
 
-axiom absoluteToInternal [GooseExts] [GoGlobalContext] : val
+opaque absoluteToInternal [GooseExts] [GoGlobalContext] : val
 
-axiom internalToAbsolute [GooseExts] [GoGlobalContext] : val
+opaque internalToAbsolute [GooseExts] [GoGlobalContext] : val
 
-axiom unixToInternal [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def unixToInternal [GooseExts] [GoGlobalContext] : val :=
+  #(W64 62135596800)
 
 @[reducible] noncomputable def internalToUnix [GooseExts] [GoGlobalContext] : val :=
   #(W64 (-62135596800))
 
-axiom absoluteToUnix [GooseExts] [GoGlobalContext] : val
+opaque absoluteToUnix [GooseExts] [GoGlobalContext] : val
 
-axiom unixToAbsolute [GooseExts] [GoGlobalContext] : val
+opaque unixToAbsolute [GooseExts] [GoGlobalContext] : val
 
 @[reducible] noncomputable def wallToInternal [GooseExts] [GoGlobalContext] : val :=
   #(W64 59453308800)
@@ -382,27 +390,27 @@ axiom unixToAbsolute [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def Hour [GooseExts] [GoGlobalContext] : val :=
   #(W64 3600000000000)
 
-axiom timeBinaryVersionV1 [GooseExts] [GoGlobalContext] : val
+opaque timeBinaryVersionV1 [GooseExts] [GoGlobalContext] : val
 
-axiom timeBinaryVersionV2 [GooseExts] [GoGlobalContext] : val
+opaque timeBinaryVersionV2 [GooseExts] [GoGlobalContext] : val
 
-axiom alpha [GooseExts] [GoGlobalContext] : val
+opaque alpha [GooseExts] [GoGlobalContext] : val
 
-axiom omega [GooseExts] [GoGlobalContext] : val
+opaque omega [GooseExts] [GoGlobalContext] : val
 
-axiom ruleJulian [GooseExts] [GoGlobalContext] : val
+opaque ruleJulian [GooseExts] [GoGlobalContext] : val
 
-axiom ruleDOY [GooseExts] [GoGlobalContext] : val
+opaque ruleDOY [GooseExts] [GoGlobalContext] : val
 
-axiom ruleMonthWeekDay [GooseExts] [GoGlobalContext] : val
+opaque ruleMonthWeekDay [GooseExts] [GoGlobalContext] : val
 
-axiom maxFileSize [GooseExts] [GoGlobalContext] : val
+opaque maxFileSize [GooseExts] [GoGlobalContext] : val
 
-axiom seekStart [GooseExts] [GoGlobalContext] : val
+opaque seekStart [GooseExts] [GoGlobalContext] : val
 
-axiom seekCurrent [GooseExts] [GoGlobalContext] : val
+opaque seekCurrent [GooseExts] [GoGlobalContext] : val
 
-axiom seekEnd [GooseExts] [GoGlobalContext] : val
+opaque seekEnd [GooseExts] [GoGlobalContext] : val
 
 noncomputable def std0x [GooseExts] [GoGlobalContext] : GoString :=
   go!"time.std0x"
@@ -430,9 +438,6 @@ noncomputable def errLeadingInt [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def unitMap [GooseExts] [GoGlobalContext] : GoString :=
   go!"time.unitMap"
-
-noncomputable def asynctimerchan [GooseExts] [GoGlobalContext] : GoString :=
-  go!"time.asynctimerchan"
 
 noncomputable def startNano [GooseExts] [GoGlobalContext] : GoString :=
   go!"time.startNano"
@@ -478,6 +483,9 @@ noncomputable def loadTzinfoFromTzdata [GooseExts] [GoGlobalContext] : GoString 
 
 noncomputable def platformZoneSources [GooseExts] [GoGlobalContext] : GoString :=
   go!"time.platformZoneSources"
+
+noncomputable def runtimeClock [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.runtimeClock"
 
 noncomputable def startsWithLowerCase [GooseExts] [GoGlobalContext] : GoString :=
   go!"time.startsWithLowerCase"
@@ -767,6 +775,748 @@ noncomputable def readFile [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def initLocal [GooseExts] [GoGlobalContext] : GoString :=
   go!"time.initLocal"
 
+noncomputable def makeTimerChan [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.makeTimerChan"
+
+noncomputable def sendTimes [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.sendTimes"
+
+noncomputable def timerFunc [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.timerFunc"
+
+noncomputable def checkWhen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.checkWhen"
+
+noncomputable def startTimer [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.startTimer"
+
+noncomputable def nextWhen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.nextWhen"
+
+noncomputable def sleepUntil [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.sleepUntil"
+
+noncomputable def stopTimerAt [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.stopTimerAt"
+
+noncomputable def resetTimerAt [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.resetTimerAt"
+
+noncomputable def newRuntimeTimer [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.newRuntimeTimer"
+
+noncomputable def newRuntimeTicker [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.newRuntimeTicker"
+
+noncomputable def runtimeTimerFire [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.runtimeTimerFire"
+
+noncomputable def runtimeClockNow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.runtimeClockNow"
+
+noncomputable def runtimeClockWaitUntil [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.runtimeClockWaitUntil"
+
+noncomputable def whenAt [GooseExts] [GoGlobalContext] : GoString :=
+  go!"time.whenAt"
+
+/-- go: format.go:865:6 -/
+noncomputable def quote.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (App (App (App (Val (GoInstruction (FuncResolve go.make3 [(go.GoType.SliceType go.byte)]))) (Val #())) (Val #(W64 1))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))) (Val #(W64 2)))))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 34))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 34))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.SliceType go.byte) go.string))) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.rune))) (App (Val (GoInstruction (GoZeroVal go.rune))) (Val #())))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val string.forRange) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGe go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")) (App (Val (GoInstruction (Convert go.untypedInt go.rune))) (Val runeSelf)))) (Val #true) (App (Val (GoInstruction (GoOp GoLt go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")) (Val #(W32 32))))))
+  (Let "width" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "j" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "width")))))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedString (go.GoType.SliceType go.byte)))) (Val #(go!"\\x")))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Index go.untypedString))) (Pair (Val lowerhex) (App (Val (GoInstruction (Convert go.byte go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(4 : Int))))))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Index go.untypedString))) (Pair (Val lowerhex) (App (Val (GoInstruction (Convert go.byte go.int))) (App (Val (GoInstruction (GoOp GoAnd go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))) (Val #(W8 15)))))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0"))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")) (App (Val (GoInstruction (Convert go.untypedRune go.rune))) (Val runeError)))))
+  (Let "$r0" (Val #(W64 1))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 2)))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 3))))))) (App (Val (GoInstruction (Convert go.untypedRune go.string))) (Val runeError)))) (Val #false)))
+  (Let "$r0" (Val #(W64 3))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "width") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "width") (Var "$r0"))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.rune go.string))) (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "width") (Var "$r0"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Convert go.rune go.byte))) (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")) (Val #(W32 34)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "c")) (Val #(W32 92))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 92))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "c") (Var "$value"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (Val #(W64 0)))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "buf") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
+
+/-- leadingInt consumes the leading [0-9]* from s.
+
+    go: format.go:1554:6 -/
+noncomputable def leadingInt.impl [GooseExts] [GoGlobalContext] («bytes#tp» : go.GoType) : val :=
+  (LamV "s"
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res0" (Var "x")
+  (Let "rem" (App (Val (GoInstruction (GoAlloc «bytes#tp»))) (App (Val (GoInstruction (GoZeroVal «bytes#tp»))) (Val #())))
+  (Let "$res1" (Var "rem")
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Let "$res2" (Var "err")
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc «bytes#tp»))) (Var "s"))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$r1" (Let "$s" (App (Val (GoInstruction (GoLoad «bytes#tp»))) (Var "s"))
+  (App (Val (GoInstruction (Slice «bytes#tp»))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (App (Val (GoInstruction (FuncResolve go.len [«bytes#tp»]))) (Val #())) (Var "$s")))))
+  (Let "$r2" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «bytes#tp»))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad «bytes#tp»))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«bytes#tp»]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Index «bytes#tp»))) (Pair (App (Val (GoInstruction (GoLoad «bytes#tp»))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (Val #(W64 10)))) (App (Val (GoInstruction (Convert go.byte go.uint64))) (App (Val (GoInstruction (GoLoad go.byte))) (Var "c"))))) (Val #(W64 48))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (Val #(W64 9223372036854775808)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «bytes#tp»))) (Var "rem"))
+  (Let "$r2" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr errLeadingInt))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «bytes#tp»))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (Val #(W64 922337203685477580)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «bytes#tp»))) (Var "rem"))
+  (Let "$r2" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr errLeadingInt))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «bytes#tp»))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 48)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 57))))))
+  (App (Val doBreak) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "c") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))
+  (Pair (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad «bytes#tp»))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res2")))))))))))
+
+/-- leadingFraction consumes the leading [0-9]* from s.
+    It is used only for fractions, so does not return an error on overflow,
+    it just stops accumulating precision.
+
+    go: format.go:1577:6 -/
+noncomputable def leadingFraction.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res0" (Var "x")
+  (Let "scale" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (Let "$res1" (Var "scale")
+  (Let "rem" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Let "$res2" (Var "rem")
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 4607182418800017408))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (Let "overflow" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.float64))) (Var "scale"))
+  (Let "$r2" (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$s")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (Val #(W64 10)))) (App (Val (GoInstruction (Convert go.byte go.uint64))) (App (Val (GoInstruction (GoLoad go.byte))) (Var "c"))))) (Val #(W64 48))))
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "scale") (App (Val (GoInstruction (GoOp GoMul go.float64))) (Pair (App (Val (GoInstruction (GoLoad go.float64))) (Var "scale")) (Val #(W64 4621819117588971520)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y")) (Val #(W64 9223372036854775808)))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doContinue) (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "overflow") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "y") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (Val #(W64 922337203685477580)))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doContinue) (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "overflow") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "overflow"))
+  (App (Val doContinue) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 48)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 57))))))
+  (App (Val doBreak) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "c") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "overflow") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "scale") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))
+  (Pair (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.string))) (Var "$res2")))))))))))
+
+/-- go: format.go:1611:30 -/
+noncomputable def parseDurationError.Error.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "e"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType parseDurationError.ty)))) (Var "e"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (Val #(go!"time: ")) (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (StructFieldRef parseDurationError.ty go!"message"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType parseDurationError.ty)))) (Var "e")))))) (Val #(go!" ")))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (StructFieldRef parseDurationError.ty go!"value"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType parseDurationError.ty)))) (Var "e"))))
+  (App (App (Val (GoInstruction (FuncResolve quote []))) (Val #())) (Var "$a0")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
+/-- ParseDuration parses a duration string.
+    A duration string is a possibly signed sequence of
+    decimal numbers, each with optional fraction and a unit suffix,
+    such as "300ms", "-1.5h" or "2h45m".
+    Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+
+    go: format.go:1631:6 -/
+noncomputable def ParseDuration.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Duration.ty))) (App (Val (GoInstruction (GoZeroVal Duration.ty))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (Let "orig" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$r0" (Val #false)
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 Duration.ty))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (Val #(W64 9223372036854775807)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg Duration.ty))) (App (Val (GoInstruction (Convert go.uint64 Duration.ty))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d"))))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!""))))))) (Lam BAnon
+  (Let "$r0" (Val #(W64 4607182418800017408))
+  (Let "scale" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "f" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0")))
+  (Let "pl" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve leadingInt [go.string]))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "pl")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))))
+  (Let "pre" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (Let "post" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "u" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$s")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (App (Val (map.lookup2 go.string go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.string go.uint64)))) (App (Val (GoInstruction (GlobalVarAddr unitMap))) (Val #())))) (App (Val (GoInstruction (GoLoad go.string))) (Var "u")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "unit" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (Val #(W64 9223372036854775808)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "d") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "f")) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 9223372036854775808)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (App (Val (GoInstruction (Convert go.float64 go.uint64))) (App (Val (GoInstruction (GoOp GoMul go.float64))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.float64))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "f"))) (App (Val (GoInstruction (GoOp GoDiv go.float64))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.float64))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "unit"))) (App (Val (GoInstruction (GoLoad go.float64))) (Var "scale")))))))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "unit"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (Val #(W64 9223372036854775808)) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "unit")))))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (Val #(go!"unknown unit ")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "u"))
+  (App (App (Val (GoInstruction (FuncResolve quote []))) (Val #())) (Var "$a0"))))) (Val #(go!" in duration"))))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "unit") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "u") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"missing unit in duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 46)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoLe go.byte))) (Pair (Val #(W8 48)) (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")))) (App (Val (GoInstruction (GoOp GoLe go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 57)))) (Val #false))))
+  (App (Val doBreak) (Val #()))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "c") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "pre"))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "post"))) (Val #false))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!""))))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(W64 0)))) (Val #(W8 46)))) (Val #false)))
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (Val #(W64 1))) (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$s")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0")))
+  (Let "pl" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve leadingFraction []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "pl")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "post") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "scale") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "f") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "pl") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "post") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "pre") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "err")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "err") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "pl") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(W64 0)))) (Val #(W8 46)))) (Val #true) (If (App (Val (GoInstruction (GoOp GoLe go.byte))) (Pair (Val #(W8 48)) (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(W64 0)))))) (App (Val (GoInstruction (GoOp GoLe go.byte))) (Pair (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(W64 0)))) (Val #(W8 57)))) (Val #false)))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "scale") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!"")))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert (go.GoType.PointerType parseDurationError.ty) go.error))) (App (Val (GoInstruction (GoAlloc parseDurationError.ty))) (Let "$v0" (Val #(go!"invalid duration"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.string))) (Var "orig"))
+  (App (Val (GoInstruction (CompositeLiteral parseDurationError.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.string (Var "$v0"))), (KeyedElement none (ElementExpression go.string (Var "$v1")))]))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!"0")))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(go!""))))))
+  (Let "$r0" (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (Val #(W64 0))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 45)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 43))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 45))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (Val (GoInstruction (Slice go.string))) (Pair (Pair (Var "$s") (Val #(W64 1))) (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$s")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "neg") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "c") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "neg") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "orig") (Var "$r0")))))))))
+  (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1")))))))
+
 /-- when is a helper function for setting the 'when' field of a runtimeTimer.
     It returns what the time will be, in nanoseconds, Duration d in the future.
     If d is negative, it is ignored. If the returned value would be less than
@@ -807,6 +1557,112 @@ noncomputable def when.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")))))
+
+/-- MODEL: the runtime's newTimer (runtime/time.go) allocates a timer
+    (runtime.timeTimer: the Timer's fields, then the runtime's state), sets
+    initTimer, and arms it: once the runtime clock reaches when it calls
+    f(arg, seq, delay) from the timer goroutine, and again every period if
+    period != 0. The arming (timer.modify) throws if when <= 0 or period < 0;
+    the model is stuck there (startTimer). Its channel argument cp only makes the
+    timer's channel synchronous; NewTimer's and NewTicker's models pass nil and
+    choose the channel's kind themselves (makeTimerChan), and AfterFunc passes
+    nil. The model calls f with arbitrary seq and delay, so it covers the
+    runtime's.
+
+    go: sleep.go:36:6 -/
+noncomputable def newTimer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "when"
+  (Lam "period"
+  (Lam "f"
+  (Lam "arg"
+  (Lam "cp"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Timer.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Timer.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "cp" (App (Val (GoInstruction (GoAlloc «unsafe».Pointer))) (Var "cp"))
+  (Let "arg" (App (Val (GoInstruction (GoAlloc go.any))) (Var "arg"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [go.any, go.uintptr, go.int64] false []))))) (Var "f"))
+  (Let "period" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "period"))
+  (Let "when" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "when"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [go.any, go.uintptr, go.int64] false []))))) (Var "f"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "arg"))
+  (App (App (App (Val (GoInstruction (FuncResolve timerFunc []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "fire" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false []))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire"))
+  (App (App (Val (GoInstruction (FuncResolve newRuntimeTimer []))) (Val #())) (Var "$a0")))
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Timer.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Timer.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Timer.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "when"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve startTimer []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Timer.ty)))) (Pair (Var "t") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "when"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))
+  (App (App (App (Val (GoInstruction (FuncResolve checkWhen []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Pair (Var "fire") (Var "$r0")))))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "$res0")))))))))
+
+/-- MODEL: the runtime's stopTimer stops the runtime's timer t and reports
+    whether it stopped it before it fired. The model loads t's runtime state
+    (stuck if t is not one of the runtime's timers: a Timer the program
+    allocated, or a copy, where Go reads memory that is not a timer) and returns
+    an arbitrary bool; it does not stop the timer, whose firings may still
+    happen (each one is a schedule of Go's in which Stop came later).
+
+    go: sleep.go:50:6 -/
+noncomputable def stopTimer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Timer.ty)))) (Var "t"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Timer.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "t")))
+  (App (App (Val (GoInstruction (FuncResolve stopTimerAt []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- MODEL: the runtime's resetTimer re-arms t (when, period: the arming throws
+    as newTimer's does) and reports whether it was armed. The model loads t's
+    runtime state as stopTimer does, is stuck where Go throws, starts one more
+    firing goroutine with the state's call (startTimer) and returns an arbitrary
+    bool. The earlier firings may still happen (as if Reset came later).
+
+    go: sleep.go:59:6 -/
+noncomputable def resetTimer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam "when"
+  (Lam "period"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "period" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "period"))
+  (Let "when" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "when"))
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Timer.ty)))) (Var "t"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Timer.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "t")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "when"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve resetTimerAt []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))))
 
 /-- Stop prevents the [Timer] from firing.
     It returns true if the call stops the timer, false if the timer has already
@@ -850,6 +1706,57 @@ noncomputable def Timer.Stop.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- MODEL: Go's NewTimer is
+
+    	c := make(chan Time, 1)
+    	t := newTimer(when(d), 0, sendTime, c, syncTimer(c))
+    	t.C = c
+    	return t
+
+    syncTimer(c) is non-nil unless GODEBUG asynctimerchan=1, and then the
+    runtime makes c synchronous: cap(c) and len(c) are 0, and a receive after a
+    firing gets a value made at the receive. GooseLang cannot change a channel's
+    kind after make, so the model makes c either way (makeTimerChan), and fires
+    sendTimes in place of sendTime: sendTime's non-blocking send would drop the
+    value on an unbuffered c, where the runtime delivers it at the next receive.
+    sendTimes sends blocking, so a receive gets the value whenever it comes (or
+    a later one: the model also allows values after Stop or Reset, which Go's
+    synchronous channels never deliver).
+
+    go: sleep.go:79:6 -/
+noncomputable def NewTimer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Timer.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Timer.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve makeTimerChan []))) (Val #())) (Val #()))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$a0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (Val (GoInstruction (FuncResolve when []))) (Val #())) (Var "$a0")))
+  (Let "$a1" (Val #(W64 0))
+  (Let "$a2" (App (Val (GoInstruction (FuncResolve sendTimes []))) (Val #()))
+  (Let "$a3" (App (Val (GoInstruction (Convert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty) go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "c")))
+  (Let "$a4" (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve newTimer []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Timer.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Timer.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty) (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "c")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Timer.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (Pair (App (Val (GoInstruction (StructFieldRef Timer.ty go!"C"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "t"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Timer.ty)))) (Pair (Var "t") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Pair (Var "c") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Timer.ty)))) (Var "$res0")))))
 
 /-- Reset changes the timer to expire after duration d.
     It returns true if the timer had been active, false if the timer had
@@ -905,6 +1812,64 @@ noncomputable def Timer.Reset.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
+/-- MODEL: Go's After(d) is NewTimer(d).C: a timer that is never stopped or
+    reset, whose channel delivers one value once the runtime clock reaches
+    when(d). The model is NewTimer's (makeTimerChan, a firing that sends
+    blocking, sendTimes), over the model's runtime clock (runtimeClock), which
+    the proofs can speak of: when(d) is computed (whenAt) from a reading of that
+    clock, and the firing goroutine waits until the clock reaches it
+    (runtimeClockWaitUntil). The model's claim on the clock: the readings of
+    Go's runtime clock form a non-decreasing sequence of positive int64s
+    (runtimeNano), and the model's clock has every such sequence; Go's timer
+    fires only once the clock has reached when.
+
+    go: sleep.go:96:6 -/
+noncomputable def After.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve makeTimerChan []))) (Val #())) (Val #()))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (FuncResolve runtimeClockNow []))) (Val #())) (Val #()))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (App (Val (GoInstruction (FuncResolve whenAt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$go" (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty) go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "c")))
+  (Let "$a1" (Val #(W64 0))
+  (Let "$a2" (Val #(W64 0))
+  (App (App (App (App (Val (GoInstruction (FuncResolve sendTimes []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (App (App (Val (GoInstruction (FuncResolve runtimeClockWaitUntil []))) (Val #())) (Var "$a0"))))))
+  (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty) (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "c")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Fork
+  (App (Var "$go") (Val #()))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve checkWhen []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Pair (Var "c") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (Var "$res0")))))
+
 /-- AfterFunc waits for the duration to elapse and then calls f
     in its own goroutine. It returns a [Timer] that can
     be used to cancel the call using its Stop method.
@@ -946,6 +1911,149 @@ noncomputable def goFunc.impl [GooseExts] [GoGlobalContext] : val :=
   (Fork
   (App (Var "$go") (Val #())))))))))
   (Val #())))))
+
+/-- MODEL: Go's NewTicker is
+
+    	if d <= 0 {
+    		panic("non-positive interval for NewTicker")
+    	}
+    	c := make(chan Time, 1)
+    	t := (*Ticker)(unsafe.Pointer(newTimer(when(d), int64(d), sendTime, c, syncTimer(c))))
+    	t.C = c
+    	return t
+
+    The model keeps the panic and is NewTimer's model otherwise (the channel,
+    sendTimes), with the runtime's timer allocated as a Ticker
+    (newRuntimeTicker) in place of the conversion, and armed with period d.
+
+    go: tick.go:25:6 -/
+noncomputable def NewTicker.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Ticker.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Ticker.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve makeTimerChan []))) (Val #())) (Val #()))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (Val (GoInstruction (FuncResolve when []))) (Val #())) (Var "$a0")))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (FuncResolve sendTimes []))) (Val #()))
+  (Let "$a1" (App (Val (GoInstruction (Convert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty) go.any))) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "c")))
+  (App (App (App (Val (GoInstruction (FuncResolve timerFunc []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "fire" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false []))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire"))
+  (App (App (Val (GoInstruction (FuncResolve newRuntimeTicker []))) (Val #())) (Var "$a0")))
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Ticker.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Ticker.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty) (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "c")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Ticker.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.recvonly Time.ty)))) (Pair (App (Val (GoInstruction (StructFieldRef Ticker.ty go!"C"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "t"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve startTimer []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Ticker.ty)))) (Pair (Var "t") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (App (Val (GoInstruction (FuncResolve checkWhen []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Pair (Var "fire") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Pair (Var "c") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 0)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"non-positive interval for NewTicker")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "$res0")))))
+
+/-- MODEL: Go's Stop is
+
+    	if !t.initTicker {
+    		return
+    	}
+    	stopTimer((*Timer)(unsafe.Pointer(t)))
+
+    The model is the same with stopTimer's model at t's address (stopTimerAt)
+    in place of the conversion, which is the identity on the address.
+
+    go: tick.go:48:18 -/
+noncomputable def Ticker.Stop.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Ticker.ty)))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Ticker.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "t")))
+  (App (App (Val (GoInstruction (FuncResolve stopTimerAt []))) (Val #())) (Var "$a0"))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef Ticker.ty go!"initTicker"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "t")))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Val #()))))
+
+/-- MODEL: Go's Reset is
+
+    	if d <= 0 {
+    		panic("non-positive interval for Ticker.Reset")
+    	}
+    	if !t.initTicker {
+    		panic("time: Reset called on uninitialized Ticker")
+    	}
+    	resetTimer((*Timer)(unsafe.Pointer(t)), when(d), int64(d))
+
+    The model is the same with resetTimer's model at t's address
+    (resetTimerAt) in place of the conversion.
+
+    go: tick.go:67:18 -/
+noncomputable def Ticker.Reset.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam "d"
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Ticker.ty)))) (Var "t"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Ticker.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "t")))
+  (Let "$a1" (Let "$a0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (Val (GoInstruction (FuncResolve when []))) (Val #())) (Var "$a0")))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve resetTimerAt []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef Ticker.ty go!"initTicker"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Ticker.ty)))) (Var "t")))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"time: Reset called on uninitialized Ticker")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 0)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"non-positive interval for Ticker.Reset")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
 
 /-- nsec returns the time's nanoseconds.
 
@@ -1061,6 +2169,30 @@ noncomputable def Time.addSec.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (Val #()))))
 
+/-- setLoc sets the location associated with the time.
+
+    go: time.go:217:16 -/
+noncomputable def Time.setLoc.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam "loc"
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Time.ty)))) (Var "t"))
+  (Let "loc" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Location.ty)))) (Var "loc"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (Var "loc"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Location.ty)))) (Pair (App (Val (GoInstruction (StructFieldRef Time.ty go!"loc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"stripMono"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t"))) (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType Location.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (Var "loc")) (App (Val (GoInstruction (GlobalVarAddr utcLoc))) (Val #())))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType Location.ty)))) (Val UntypedNil))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Location.ty)))) (Pair (Var "loc") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
+
 /-- stripMono strips the monotonic clock reading in t.
 
     go: time.go:226:16 -/
@@ -1072,13 +2204,32 @@ noncomputable def Time.stripMono.impl [GooseExts] [GoGlobalContext] : val :=
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Time.ty go!"wall"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t")))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val hasMonotonic)))) (Val #(W64 0))))))
   (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"sec"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t"))) (Val #()))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef Time.ty go!"wall"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef Time.ty go!"wall"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t"))) (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Time.ty go!"wall"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t")))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val nsecMask)))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val nsecMask))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (App (Val (GoInstruction (StructFieldRef Time.ty go!"ext"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Time.ty)))) (Var "t"))) (Var "$r0"))))))
   (App (Val doExecute)
   (Val #())))))
   (Val #()))))
+
+/-- IsZero reports whether t represents the zero time instant,
+    January 1, year 1, 00:00:00 UTC.
+
+    go: time.go:262:15 -/
+noncomputable def Time.IsZero.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc Time.ty))) (Var "t"))
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef Time.ty go!"wall"))) (Var "t"))) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoEquals go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (App (Val (GoInstruction (StructFieldRef Time.ty go!"ext"))) (Var "t"))) (Val #(W64 0)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
 /-- After reports whether the time instant t is after u.
 
@@ -1188,6 +2339,469 @@ noncomputable def Time.Equal.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
+/-- String returns a string representing the duration in the form "72h3m0.5s".
+    Leading zero units are omitted. As a special case, durations less than one
+    second format use a smaller unit (milli-, micro-, or nanoseconds) to ensure
+    that the leading digit is non-zero. The zero duration formats as 0s.
+
+    go: time.go:947:19 -/
+noncomputable def Duration.String.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "arr" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 32 go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 32 go.byte)))) (Val #())))
+  (Let "$r0" (Let "$a0" (Var "arr")
+  (App (App (Val (GoInstruction (MethodResolve Duration.ty go!"format"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))) (Var "$a0")))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.SliceType go.byte) go.string))) (Let "$s" (Var "arr")
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (Val #(W64 32))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
+/-- format formats the representation of d into the end of buf and
+    returns the offset of the first character.
+
+    go: time.go:957:19 -/
+noncomputable def Duration.format.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "buf"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (Let "$r0" (Val #(W64 32))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert Duration.ty go.uint64))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")))
+  (Let "u" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoLt Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 0))))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "w"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 45))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (App (Val (GoInstruction (Convert Duration.ty go.uint64))) (Val Second)))))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 115))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve fmtFrac []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u"))
+  (App (App (App (Val (GoInstruction (FuncResolve fmtInt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0"))))))))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 0))))))
+  (Let "$r0" (Val #(W8 48))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "w"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (App (Val (GoInstruction (Convert Duration.ty go.uint64))) (Val Microsecond))))))
+  (Let "$r0" (Val #(W64 0))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 110))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (App (Val (GoInstruction (Convert Duration.ty go.uint64))) (Val Millisecond))))))
+  (Let "$r0" (Val #(W64 3))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "w"))) (Val #(W64 32)))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedString (go.GoType.SliceType go.byte)))) (Val #(go!"µ")))
+  (App (App (App (Val (GoInstruction (FuncResolve go.copy [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0"))))))
+  (Let "$r0" (Val #(W64 6))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 109))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1)))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 115))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u"))
+  (Let "$a2" (Val #(W64 9))
+  (App (App (App (App (Val (GoInstruction (FuncResolve fmtFrac []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))))
+  (Let "$a1" (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 60))))
+  (App (App (App (Val (GoInstruction (FuncResolve fmtInt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 109))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))))
+  (Let "$a1" (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 60))))
+  (App (App (App (Val (GoInstruction (FuncResolve fmtInt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 104))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf"))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u"))
+  (App (App (App (Val (GoInstruction (FuncResolve fmtInt []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 60))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")) (Val #(W64 60))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 32 go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.uint64))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "neg") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- fmtFrac formats the fraction of v/10**prec (e.g., ".12345") into the
+    tail of buf, omitting trailing zeros. It omits the decimal
+    point too when the fraction is 0. It returns the index where the
+    output bytes begin and the value v/10**prec.
+
+    go: time.go:1034:6 -/
+noncomputable def fmtFrac.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "buf"
+  (Lam "v"
+  (Lam "prec"
+  (Let "nw" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res0" (Var "nw")
+  (Let "nv" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res1" (Var "nv")
+  (Seq (App (Val exceptionDo)
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "v"))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (Let "print" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "w"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "print"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 46))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 10))))
+  (Let "digit" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "print")) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "digit")) (Val #(W64 0))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 10)))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "print"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.byte))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "digit"))) (Val #(W8 48))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "print") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "digit") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "print") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0")))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res1")))))))))))
+
+/-- fmtInt formats v into the tail of buf.
+    It returns the index where the output begins.
+
+    go: time.go:1056:6 -/
+noncomputable def fmtInt.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "buf"
+  (Lam "v"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "v"))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "w"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 48))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 0)))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 10))))) (Val #(W8 48))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 10)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))
+  (Lam BAnon
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
+/-- Nanoseconds returns the duration as an integer nanosecond count.
+
+    go: time.go:1072:19 -/
+noncomputable def Duration.Nanoseconds.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
+
+/-- Microseconds returns the duration as an integer microsecond count.
+
+    go: time.go:1075:19 -/
+noncomputable def Duration.Microseconds.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.int64))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 1000))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
+
+/-- Milliseconds returns the duration as an integer millisecond count.
+
+    go: time.go:1078:19 -/
+noncomputable def Duration.Milliseconds.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.int64))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 1000000))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
+
+/-- Seconds returns the duration as a floating point number of seconds.
+
+    go: time.go:1090:19 -/
+noncomputable def Duration.Seconds.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val Second)))
+  (Let "sec" (App (Val (GoInstruction (GoAlloc Duration.ty))) (App (Val (GoInstruction (GoZeroVal Duration.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoRemainder Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val Second)))
+  (Let "nsec" (App (Val (GoInstruction (GoAlloc Duration.ty))) (App (Val (GoInstruction (GoZeroVal Duration.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.float64))) (Pair (App (Val (GoInstruction (Convert Duration.ty go.float64))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "sec"))) (App (Val (GoInstruction (GoOp GoDiv go.float64))) (Pair (App (Val (GoInstruction (Convert Duration.ty go.float64))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "nsec"))) (Val #(W64 4741671816366391296))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "nsec") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "sec") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0"))))))
+
+/-- Abs returns the absolute value of d.
+    As a special case, Duration([math.MinInt64]) is converted to Duration([math.MaxInt64]),
+    reducing its magnitude by 1 nanosecond.
+
+    go: time.go:1158:19 -/
+noncomputable def Duration.Abs.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Duration.ty))) (App (Val (GoInstruction (GoZeroVal Duration.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoGe Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 0))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoEquals Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val minDuration)))))
+  (Let "$r0" (Val maxDuration)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg Duration.ty))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$res0"))))))
+
 /-- Add returns the time t+d.
 
     go: time.go:1170:15 -/
@@ -1274,7 +2888,7 @@ noncomputable def Time.Sub.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$sw" (Val #true)
   (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (Let "$a0" (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))
   (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Equal"))) (Let "$a0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"Add"))) (Var "u")) (Var "$a0")))) (Var "$a0")))))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Add"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "u"))) (Var "$a0")))) (Var "$a0")))))
   (Let "$r0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -1282,7 +2896,7 @@ noncomputable def Time.Sub.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0"))))))
   (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (Let "$a0" (App (Val (GoInstruction (GoLoad Time.ty))) (Var "u"))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"Before"))) (Var "t")) (Var "$a0")))))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Before"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))) (Var "$a0")))))
   (Let "$r0" (Val minDuration)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -1392,7 +3006,7 @@ noncomputable def Until.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "t" (App (Val (GoInstruction (GoAlloc Time.ty))) (Var "t"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (FuncResolve Now []))) (Val #())) (Val #()))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"Sub"))) (Var "t")) (Var "$a0")))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Sub"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))) (Var "$a0")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -1410,6 +3024,272 @@ noncomputable def Until.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$res0")))))
+
+/-- MODEL: the runtime's runtimeNow (runtime/time.go, time_runtimeNow) is
+
+    	if bubble := getg().bubble; bubble != nil {
+    		return bubble.now / 1e9, int32(bubble.now % 1e9), 0
+    	}
+    	return time_now()
+
+    and time_now is time.now's definition. The model returns now(), whose model
+    is any wall clock (sec, nsec), nsec normalized, and a monotonic reading mono
+    that does not go back within the machine's boot (CLOCK_MONOTONIC); the
+    bubble branch is unreachable (no bubble in the model, above).
+
+    go: time.go:26:6 -/
+noncomputable def runtimeNow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "sec" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Let "$res0" (Var "sec")
+  (Let "nsec" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (Let "$res1" (Var "nsec")
+  (Let "mono" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Let "$res2" (Var "mono")
+  (Seq (App (Val exceptionDo)
+  (Let "__p" (App (App (Val (GoInstruction (FuncResolve now []))) (Val #())) (Val #()))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0")))))))))))))
+  (Pair (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int32))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res2")))))))))))
+
+/-- MODEL: the runtime's runtimeNano (time_runtimeNano) is the bubble's fake
+    clock inside a testing/synctest bubble (unreachable in the model, above),
+    else nanotime(), the monotonic clock that now() also returns as mono. Both
+    are positive: on Linux nanotime is CLOCK_MONOTONIC, the time since boot, and
+    a bubble's clock starts at 2000-01-01 UTC; `when` relies on it ("runtimeNano() and d are always
+    positive"), and the runtime's timers throw on a non-positive when. The model
+    returns now()'s mono, with a non-positive one (which no Go run reads)
+    replaced by 1, so that its readings are positive as Go's are and the
+    models' timers can keep the runtime's throws (startTimer).
+
+    go: time.go:39:6 -/
+noncomputable def runtimeNano.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "__p" (App (App (Val (GoInstruction (FuncResolve now []))) (Val #())) (Val #()))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "mono" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "mono"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "mono")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 1))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "mono") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "mono") (Var "$r2")))))))
+  (App (Val doExecute)
+  (Var "$r1")))))
+  (App (Val doExecute)
+  (Var "$r0"))))))))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")))))
+
+/-- MODEL: the runtime's runtimeIsBubbled is true exactly inside a
+    testing/synctest bubble; the model has no bubble (above: its
+    internal/synctest.Run panics and its IsInBubble is false), so it is false.
+
+    go: time.go:50:6 -/
+noncomputable def runtimeIsBubbled.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- Now returns the current local time.
+
+    go: time.go:1347:6 -/
+noncomputable def Now.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Time.ty))) (App (Val (GoInstruction (GoZeroVal Time.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "__p" (App (App (Val (GoInstruction (FuncResolve runtimeNow []))) (Val #())) (Val #()))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "mono" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Let "nsec" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (Let "sec" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val hasMonotonic)) (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (Convert go.int64 go.uint64))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec"))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val nsecShift)))))) (App (Val (GoInstruction (Convert go.int32 go.uint64))) (App (Val (GoInstruction (GoLoad go.int32))) (Var "nsec")))))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "mono"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GlobalVarAddr Local))) (Val #())))
+  (App (Val (GoInstruction (CompositeLiteral Time.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.int64 (Var "$v1"))), (KeyedElement none (ElementExpression (go.GoType.PointerType Location.ty) (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Time.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (Convert go.int64 go.uint64))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec"))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(33 : Int))))) (Val #(W64 0))))))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (Convert go.int32 go.uint64))) (App (Val (GoInstruction (GoLoad go.int32))) (Var "nsec")))
+  (Let "$v1" (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec")) (Val minWall)))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GlobalVarAddr Local))) (Val #())))
+  (App (Val (GoInstruction (CompositeLiteral Time.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.int64 (Var "$v1"))), (KeyedElement none (ElementExpression (go.GoType.PointerType Location.ty) (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Time.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "sec") (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec")) (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (Val unixToInternal) (Val minWall)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "mono") (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "mono")) (App (Val (GoInstruction (GoLoad go.int64))) (App (Val (GoInstruction (GlobalVarAddr startNano))) (Val #())))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "mono")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (Convert go.int32 go.uint64))) (App (Val (GoInstruction (GoLoad go.int32))) (Var "nsec")))
+  (Let "$v1" (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec")) (Val unixToInternal)))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GlobalVarAddr Local))) (Val #())))
+  (App (Val (GoInstruction (CompositeLiteral Time.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.int64 (Var "$v1"))), (KeyedElement none (ElementExpression (go.GoType.PointerType Location.ty) (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Time.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "mono") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "nsec") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "sec") (Var "$r0"))))))))))))))))
+  (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$res0")))))
+
+/-- go: time.go:1363:6 -/
+noncomputable def unixTime.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "sec"
+  (Lam "nsec"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Time.ty))) (App (Val (GoInstruction (GoZeroVal Time.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "nsec" (App (Val (GoInstruction (GoAlloc go.int32))) (Var "nsec"))
+  (Let "sec" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "sec"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (Convert go.int32 go.uint64))) (App (Val (GoInstruction (GoLoad go.int32))) (Var "nsec")))
+  (Let "$v1" (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec")) (Val unixToInternal)))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GlobalVarAddr Local))) (Val #())))
+  (App (Val (GoInstruction (CompositeLiteral Time.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.int64 (Var "$v1"))), (KeyedElement none (ElementExpression (go.GoType.PointerType Location.ty) (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Time.ty))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$res0"))))))
+
+/-- UTC returns t with the location set to UTC.
+
+    go: time.go:1368:15 -/
+noncomputable def Time.UTC.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Time.ty))) (App (Val (GoInstruction (GoZeroVal Time.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc Time.ty))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Time.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GlobalVarAddr utcLoc))) (Val #()))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"setLoc"))) (Var "t")) (Var "$a0")))))))
+  (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$res0"))))))
+
+/-- Location returns the time zone information associated with t.
+
+    go: time.go:1393:15 -/
+noncomputable def Time.Location.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Location.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc Time.ty))) (Var "t"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (StructFieldRef Time.ty go!"loc"))) (Var "t")))
+  (Let "l" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Location.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (Var "l"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Location.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType Location.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (Var "l")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType Location.ty)))) (Val UntypedNil)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (App (Val (GoInstruction (GlobalVarAddr UTC))) (Val #())))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Location.ty)))) (Pair (Var "l") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Location.ty)))) (Pair (Var "l") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Location.ty)))) (Var "$res0"))))))
+
+/-- Unix returns t as a Unix time, the number of seconds elapsed
+    since January 1, 1970 UTC. The result does not depend on the
+    location associated with t.
+    Unix-like operating systems often record time as a 32-bit
+    count of seconds, but since the method here returns a 64-bit
+    value it is valid for billions of years into the past or future.
+
+    go: time.go:1432:15 -/
+noncomputable def Time.Unix.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc Time.ty))) (Var "t"))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"unixSec"))) (Var "t")) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
 
 /-- UnixNano returns t as a Unix time, the number of nanoseconds elapsed
     since January 1, 1970 UTC. The result is undefined if the Unix time
@@ -1433,15 +3313,466 @@ noncomputable def Time.UnixNano.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
 
-noncomputable instance info' : PkgInfo pkg_id.time where
-  pkgImportedPkgs := [pkg_id.errors]
+/-- Unix returns the local Time corresponding to the given Unix time,
+    sec seconds and nsec nanoseconds since January 1, 1970 UTC.
+    It is valid to pass nsec outside the range [0, 999999999].
+    Not all sec values have a corresponding time value. One such
+    value is 1<<63-1 (the largest int64 value).
 
-axiom «_».init [GooseExts] [GoGlobalContext] : val
+    go: time.go:1655:6 -/
+noncomputable def Unix.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "sec"
+  (Lam "nsec"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Time.ty))) (App (Val (GoInstruction (GoZeroVal Time.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "nsec" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "nsec"))
+  (Let "sec" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "sec"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.int64 go.int32))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")))
+  (App (App (App (Val (GoInstruction (FuncResolve unixTime []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Time.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGe go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")) (Val #(W64 1000000000))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")) (Val #(W64 1000000000))))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "sec") (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "nsec") (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")) (Val #(W64 1000000000))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "nsec") (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "nsec")) (App (Val (GoInstruction (GoOp GoMul go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "n")) (Val #(W64 1000000000))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "sec") (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "sec")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "n"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "n") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$res0"))))))
+
+/-- makeTimerChan is a timer's channel: synchronous (GODEBUG asynctimerchan=0,
+    Go's default, whose cap and len are 0) or of capacity 1 (asynctimerchan=1).
+    gomodel.Choose: the model does not read GODEBUG.
+
+    The kind is fixed here, at make. Go's runtime instead re-reads the setting
+    on every cap and len of a timer channel (and at each send), so a program
+    that changes GODEBUG while running (os.Setenv("GODEBUG",
+    "asynctimerchan=1")) sees cap(t.C) of one timer change from 0 to 1, which
+    no channel of the model does (docs/KNOWN_LIMITATIONS.md, "time"). This is
+    sound only because the model's runtime-provided setenv hook is stuck on the
+    key "GODEBUG": no verified program changes the setting mid-run, and with a
+    fixed setting every channel the runtime makes has one kind throughout, which
+    is one of the two choices here (as TrustedCode/crypto/fips140.lean fixes its
+    GODEBUG setting for the whole run).
+
+    go: sleep.go:121:6 -/
+noncomputable def makeTimerChan.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)]))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)]))) (Val #())) (Val #(W64 1)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (Var "$res0")))))
+
+/-- sendTimes is the model's sendTime: Go's sends Now().Add(Duration(-delta))
+    on c without blocking; this one blocks (see NewTimer).
+
+    go: sleep.go:130:6 -/
+noncomputable def sendTimes.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "c"
+  (Lam "seq"
+  (Lam "delta"
+  (Seq (App (Val exceptionDo)
+  (Let "delta" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "delta"))
+  (Let "seq" (App (Val (GoInstruction (GoAlloc go.uintptr))) (Var "seq"))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.any))) (Var "c"))
+  (App (Val doExecute)
+  (Let "$chan" (App (Val (GoInstruction (TypeAssert (go.GoType.ChannelType go.ChanDir.sendrecv Time.ty)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "c")))
+  (Let "$v" (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNeg go.int64))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "delta")))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Add"))) (App (App (Val (GoInstruction (FuncResolve Now []))) (Val #())) (Val #()))) (Var "$a0")))
+  (App (App (Val (chan.send Time.ty)) (Var "$chan")) (Var "$v")))))))))
+  (Val #())))))
+
+/-- timerFunc is a timer's firing: f(arg, seq, delay) with arbitrary seq and
+    delay (gomodel.ChooseUint64: the runtime's sequence number and lateness).
+
+    go: sleep.go:136:6 -/
+noncomputable def timerFunc.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "f"
+  (Lam "arg"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false []))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "arg" (App (Val (GoInstruction (GoAlloc go.any))) (Var "arg"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [go.any, go.uintptr, go.int64] false []))))) (Var "f"))
+  (Let "$r0" (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "arg"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.uint64 go.uintptr))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (Let "$a2" (App (Val (GoInstruction (Convert go.uint64 go.int64))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [go.any, go.uintptr, go.int64] false []))))) (Var "f")) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
+  (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "$res0"))))))
+
+/-- checkWhen is stuck where the runtime's timer.modify throws ("timer when
+    must be positive", "timer period must be non-negative").
+
+    go: sleep.go:144:6 -/
+noncomputable def checkWhen.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "when"
+  (Lam "period"
+  (Seq (App (Val exceptionDo)
+  (Let "period" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "period"))
+  (Let "when" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "when"))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "when")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "period")) (Val #(W64 0))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Val #()))))
+
+/-- startTimer arms a timer: a goroutine that waits until the runtime clock
+    reaches when, fires, and for period != 0 does so again at the next when.
+
+    go: sleep.go:152:6 -/
+noncomputable def startTimer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "fire"
+  (Lam "when"
+  (Lam "period"
+  (Seq (App (Val exceptionDo)
+  (Let "period" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "period"))
+  (Let "when" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "when"))
+  (Let "fire" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire"))
+  (Let "$go" (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "when"))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))
+  (App (App (App (Val (GoInstruction (FuncResolve nextWhen []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "period")) (Val #(W64 0)))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire")) (Val #()))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (App (App (Val (GoInstruction (FuncResolve sleepUntil []))) (Val #())) (Var "$a0")))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0"))))))))
+  (Val #())))
+  (App (Val doExecute)
+  (Fork
+  (App (Var "$go") (Val #())))))))))
+  (Val #())))))
+
+/-- nextWhen is a periodic timer's next when: when + period (saturated, as
+    `when` saturates), or now if that has passed already (the runtime skips the
+    missed periods; a value for each would only queue up on the channel).
+
+    go: sleep.go:169:6 -/
+noncomputable def nextWhen.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "when"
+  (Lam "period"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "period" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "period"))
+  (Let "when" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "when"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "when")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "w"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve runtimeNano []))) (Val #())) (Val #()))
+  (Let "now" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "w")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "now")))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "now"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "now") (Var "$r0"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "w")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 9223372036854775807))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "w") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
+
+/-- sleepUntil returns once the runtime clock has reached w.
+
+    go: sleep.go:181:6 -/
+noncomputable def sleepUntil.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "w"
+  (Seq (App (Val exceptionDo)
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "w"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve runtimeNano []))) (Val #())) (Val #()))
+  (Let "now" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "w")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "now"))))
+  (App (App (Val (GoInstruction (FuncResolve Sleep []))) (Val #())) (Var "$a0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "w")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "now")))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "now") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))
+  (Val #())))
+
+/-- stopTimerAt is stopTimer at the timer (or ticker) at p.
+
+    go: sleep.go:192:6 -/
+noncomputable def stopTimerAt.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc «unsafe».Pointer))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve runtimeTimerFire []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$r0"))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- resetTimerAt is resetTimer at the timer (or ticker) at p.
+
+    go: sleep.go:198:6 -/
+noncomputable def resetTimerAt.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Lam "when"
+  (Lam "period"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "period" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "period"))
+  (Let "when" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "when"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc «unsafe».Pointer))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve runtimeTimerFire []))) (Val #())) (Var "$a0")))
+  (Let "fire" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false []))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Var "fire"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "when"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve startTimer []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "when"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "period"))
+  (App (App (App (Val (GoInstruction (FuncResolve checkWhen []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false []))))) (Pair (Var "fire") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))))
+
+/-- runtimeClockNow reads the runtime clock and advances runtimeClock to the
+    reading, unless another reading got there first (then it reads again), so
+    that its results are non-decreasing across goroutines.
+
+    go: sleep.go:249:6 -/
+noncomputable def runtimeClockNow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GlobalVarAddr runtimeClock))) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadInt64 []))) (Val #())) (Var "$a0")))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve runtimeNano []))) (Val #())) (Val #()))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoOp GoLe go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "c")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "n")))) (Let "$a0" (App (Val (GoInstruction (GlobalVarAddr runtimeClock))) (Val #()))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int64))) (Var "c"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int64))) (Var "n"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt64 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "n"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "n") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "c") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")))))
+
+/-- runtimeClockWaitUntil returns a reading of the runtime clock at least w.
+
+    go: sleep.go:260:6 -/
+noncomputable def runtimeClockWaitUntil.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "w"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "w"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve runtimeClockNow []))) (Val #())) (Val #()))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "w")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "x"))))
+  (App (App (Val (GoInstruction (FuncResolve Sleep []))) (Val #())) (Var "$a0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "w")) (App (Val (GoInstruction (GoLoad go.int64))) (Var "x")))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "x"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "x") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")))))
+
+/-- whenAt is when(d) with now for runtimeNano().
+
+    go: sleep.go:271:6 -/
+noncomputable def whenAt.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "now"
+  (Lam "d"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
+  (Let "now" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "now"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "now")) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "t")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 9223372036854775807))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "t") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "t") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe Duration.ty))) (Pair (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d")) (Val #(W64 0)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int64))) (Var "now"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
+
+/-- The package variables goose does not translate (the `skip` entries of the package's
+goose config): no Lean name, allocation or initialization step, so no translated code names
+them. Trusted: not running each one's Go initializer is unobservable (it terminates, cannot
+panic, and has no effect beyond the variable), for the reason given.
+
+- `asynctimerchan` (`var asynctimerchan = godebug.New("asynctimerchan")`): `godebug.New("asynctimerchan")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is
+`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond
+the variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and
+`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the
+unallocated variable.
+
+-/
+noncomputable def skipped' : List go.SkippedVar := [
+  ⟨"time.asynctimerchan", "`godebug.New(\"asynctimerchan\")` (sleep.go): `internal/godebug` is not translated. Go's `New(name)` is\n`return &Setting{name: name}`, an allocation, so the initializer cannot panic and has no effect beyond\nthe variable. Its only reader is `syncTimer`, which nothing in the model calls (`NewTimer`'s and\n`NewTicker`'s models choose their channel's kind themselves), so no translated code reads the\nunallocated variable.\n", "var asynctimerchan = godebug.New(\"asynctimerchan\")"⟩]
+
+noncomputable instance info' : PkgInfo pkg_id.time where
+  pkgImportedPkgs := [pkg_id.errors, pkg_id.internal.gomodel, pkg_id.sync.atomic]
+
+opaque «_».init [GooseExts] [GoGlobalContext] : val
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.time)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1541,7 +3872,6 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (Let "$v15" (App (Val (GoInstruction (Convert Duration.ty go.uint64))) (Val Hour))
   (App (Val (GoInstruction (CompositeLiteral (go.GoType.MapType go.string go.uint64)))) (LiteralValue [(KeyedElement (some (KeyExpression go.string (Var "$k0"))) (ElementExpression go.uint64 (Var "$v1"))), (KeyedElement (some (KeyExpression go.string (Var "$k2"))) (ElementExpression go.uint64 (Var "$v3"))), (KeyedElement (some (KeyExpression go.string (Var "$k4"))) (ElementExpression go.uint64 (Var "$v5"))), (KeyedElement (some (KeyExpression go.string (Var "$k6"))) (ElementExpression go.uint64 (Var "$v7"))), (KeyedElement (some (KeyExpression go.string (Var "$k8"))) (ElementExpression go.uint64 (Var "$v9"))), (KeyedElement (some (KeyExpression go.string (Var "$k10"))) (ElementExpression go.uint64 (Var "$v11"))), (KeyedElement (some (KeyExpression go.string (Var "$k12"))) (ElementExpression go.uint64 (Var "$v13"))), (KeyedElement (some (KeyExpression go.string (Var "$k14"))) (ElementExpression go.uint64 (Var "$v15")))]))))))))))))))))))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (App (Val (GoInstruction (FuncResolve runtimeNano []))) (Val #())) (Val #())) (Val #(W64 1))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$v0" (Val #(go!"UTC"))
@@ -1577,8 +3907,6 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (App (Val (GoInstruction (GlobalVarAddr startNano))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val asynctimerchan.init) (Val #()))))))
-  (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.MapType go.string go.uint64)))) (Pair (App (Val (GoInstruction (GlobalVarAddr unitMap))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.error))) (Pair (App (Val (GoInstruction (GlobalVarAddr errLeadingInt))) (Val #())) (Var "$r0"))))))))
@@ -1598,6 +3926,10 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 6 go.int)))) (Pair (App (Val (GoInstruction (GlobalVarAddr std0x))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.errors.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.sync.atomic.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc std0x (go.GoType.ArrayType 6 go.int))) (Val #()))))))
   (App (Val doExecute)
@@ -1631,7 +3963,9 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc errBadData go.error)) (Val #()))))))
   (App (Val doExecute)
-  (App (Val (go.GlobalAlloc platformZoneSources (go.GoType.SliceType go.string))) (Val #()))))))))
+  (App (Val (go.GlobalAlloc platformZoneSources (go.GoType.SliceType go.string))) (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc runtimeClock go.int64)) (Val #()))))))))
 
 structure ParseError [GooseExts] where
   mk ::
@@ -1723,6 +4057,7 @@ class parseDurationError.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalC
   set_value : ∀ (x : parseDurationError) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet parseDurationError.underlying go!"value") (PairV #x #y) (Val #(({ x with value' := y } : parseDurationError)))
   method_set : go.MethodSetIs parseDurationError.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType parseDurationError.ty) [(go!"Error", (some (go.signature.Signature [] false [go.string])))]
+  ptr_Error_unfold : MethodUnfold (go.GoType.PointerType parseDurationError.ty) go!"Error" parseDurationError.Error.impl
 
 attribute [instance] parseDurationError.TypeAssumptions.type_repr
   parseDurationError.TypeAssumptions.underlying
@@ -1732,6 +4067,7 @@ attribute [instance] parseDurationError.TypeAssumptions.type_repr
   parseDurationError.TypeAssumptions.set_value
   parseDurationError.TypeAssumptions.method_set
   parseDurationError.TypeAssumptions.ptr_method_set
+  parseDurationError.TypeAssumptions.ptr_Error_unfold
 
 structure Timer [GooseExts] where
   mk ::
@@ -1862,7 +4198,12 @@ class Time.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   After_unfold : MethodUnfold Time.ty go!"After" Time.After.impl
   Before_unfold : MethodUnfold Time.ty go!"Before" Time.Before.impl
   Equal_unfold : MethodUnfold Time.ty go!"Equal" Time.Equal.impl
+  Format_unfold : MethodUnfold Time.ty go!"Format" Time.Format.impl
+  IsZero_unfold : MethodUnfold Time.ty go!"IsZero" Time.IsZero.impl
+  Location_unfold : MethodUnfold Time.ty go!"Location" Time.Location.impl
   Sub_unfold : MethodUnfold Time.ty go!"Sub" Time.Sub.impl
+  UTC_unfold : MethodUnfold Time.ty go!"UTC" Time.UTC.impl
+  Unix_unfold : MethodUnfold Time.ty go!"Unix" Time.Unix.impl
   UnixNano_unfold : MethodUnfold Time.ty go!"UnixNano" Time.UnixNano.impl
   ptr_Add_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Add" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Time.ty go!"Add"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
@@ -1872,13 +4213,24 @@ class Time.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
 (App (Val (GoInstruction (MethodResolve Time.ty go!"Before"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_Equal_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Equal" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Time.ty go!"Equal"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
+  ptr_Format_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Format" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Time.ty go!"Format"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
+  ptr_IsZero_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"IsZero" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Time.ty go!"IsZero"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
+  ptr_Location_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Location" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Time.ty go!"Location"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_Sub_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Sub" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Time.ty go!"Sub"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
+  ptr_UTC_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"UTC" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Time.ty go!"UTC"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
+  ptr_Unix_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Unix" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Time.ty go!"Unix"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_UnixNano_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"UnixNano" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Time.ty go!"UnixNano"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_addSec_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"addSec" Time.addSec.impl
   ptr_nsec_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"nsec" Time.nsec.impl
   ptr_sec_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"sec" Time.sec.impl
+  ptr_setLoc_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"setLoc" Time.setLoc.impl
   ptr_stripMono_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"stripMono" Time.stripMono.impl
   ptr_unixSec_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"unixSec" Time.unixSec.impl
 
@@ -1896,17 +4248,28 @@ attribute [instance] Time.TypeAssumptions.type_repr
   Time.TypeAssumptions.After_unfold
   Time.TypeAssumptions.Before_unfold
   Time.TypeAssumptions.Equal_unfold
+  Time.TypeAssumptions.Format_unfold
+  Time.TypeAssumptions.IsZero_unfold
+  Time.TypeAssumptions.Location_unfold
   Time.TypeAssumptions.Sub_unfold
+  Time.TypeAssumptions.UTC_unfold
+  Time.TypeAssumptions.Unix_unfold
   Time.TypeAssumptions.UnixNano_unfold
   Time.TypeAssumptions.ptr_Add_unfold
   Time.TypeAssumptions.ptr_After_unfold
   Time.TypeAssumptions.ptr_Before_unfold
   Time.TypeAssumptions.ptr_Equal_unfold
+  Time.TypeAssumptions.ptr_Format_unfold
+  Time.TypeAssumptions.ptr_IsZero_unfold
+  Time.TypeAssumptions.ptr_Location_unfold
   Time.TypeAssumptions.ptr_Sub_unfold
+  Time.TypeAssumptions.ptr_UTC_unfold
+  Time.TypeAssumptions.ptr_Unix_unfold
   Time.TypeAssumptions.ptr_UnixNano_unfold
   Time.TypeAssumptions.ptr_addSec_unfold
   Time.TypeAssumptions.ptr_nsec_unfold
   Time.TypeAssumptions.ptr_sec_unfold
+  Time.TypeAssumptions.ptr_setLoc_unfold
   Time.TypeAssumptions.ptr_stripMono_unfold
   Time.TypeAssumptions.ptr_unixSec_unfold
 
@@ -2059,10 +4422,45 @@ class Duration.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [G
   underlying : go.UnderlyingDirectedEq Duration.ty Duration.underlying
   method_set : go.MethodSetIs Duration.ty [(go!"Abs", (some (go.signature.Signature [] false [Duration.ty]))), (go!"Hours", (some (go.signature.Signature [] false [go.float64]))), (go!"Microseconds", (some (go.signature.Signature [] false [go.int64]))), (go!"Milliseconds", (some (go.signature.Signature [] false [go.int64]))), (go!"Minutes", (some (go.signature.Signature [] false [go.float64]))), (go!"Nanoseconds", (some (go.signature.Signature [] false [go.int64]))), (go!"Round", (some (go.signature.Signature [Duration.ty] false [Duration.ty]))), (go!"Seconds", (some (go.signature.Signature [] false [go.float64]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"Truncate", (some (go.signature.Signature [Duration.ty] false [Duration.ty]))), (go!"time.format", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))] false [go.int])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Duration.ty) [(go!"Abs", (some (go.signature.Signature [] false [Duration.ty]))), (go!"Hours", (some (go.signature.Signature [] false [go.float64]))), (go!"Microseconds", (some (go.signature.Signature [] false [go.int64]))), (go!"Milliseconds", (some (go.signature.Signature [] false [go.int64]))), (go!"Minutes", (some (go.signature.Signature [] false [go.float64]))), (go!"Nanoseconds", (some (go.signature.Signature [] false [go.int64]))), (go!"Round", (some (go.signature.Signature [Duration.ty] false [Duration.ty]))), (go!"Seconds", (some (go.signature.Signature [] false [go.float64]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"Truncate", (some (go.signature.Signature [Duration.ty] false [Duration.ty]))), (go!"time.format", (some (go.signature.Signature [(go.GoType.PointerType (go.GoType.ArrayType 32 go.byte))] false [go.int])))]
+  Abs_unfold : MethodUnfold Duration.ty go!"Abs" Duration.Abs.impl
+  Microseconds_unfold : MethodUnfold Duration.ty go!"Microseconds" Duration.Microseconds.impl
+  Milliseconds_unfold : MethodUnfold Duration.ty go!"Milliseconds" Duration.Milliseconds.impl
+  Nanoseconds_unfold : MethodUnfold Duration.ty go!"Nanoseconds" Duration.Nanoseconds.impl
+  Seconds_unfold : MethodUnfold Duration.ty go!"Seconds" Duration.Seconds.impl
+  String_unfold : MethodUnfold Duration.ty go!"String" Duration.String.impl
+  format_unfold : MethodUnfold Duration.ty go!"format" Duration.format.impl
+  ptr_Abs_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"Abs" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"Abs"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
+  ptr_Microseconds_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"Microseconds" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"Microseconds"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
+  ptr_Milliseconds_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"Milliseconds" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"Milliseconds"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
+  ptr_Nanoseconds_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"Nanoseconds" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"Nanoseconds"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
+  ptr_Seconds_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"Seconds" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"Seconds"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
+  ptr_String_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"String" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"String"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
+  ptr_format_unfold : MethodUnfold (go.GoType.PointerType Duration.ty) go!"format" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Duration.ty go!"format"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "$r"))))
 
 attribute [instance] Duration.TypeAssumptions.underlying
   Duration.TypeAssumptions.method_set
   Duration.TypeAssumptions.ptr_method_set
+  Duration.TypeAssumptions.Abs_unfold
+  Duration.TypeAssumptions.Microseconds_unfold
+  Duration.TypeAssumptions.Milliseconds_unfold
+  Duration.TypeAssumptions.Nanoseconds_unfold
+  Duration.TypeAssumptions.Seconds_unfold
+  Duration.TypeAssumptions.String_unfold
+  Duration.TypeAssumptions.format_unfold
+  Duration.TypeAssumptions.ptr_Abs_unfold
+  Duration.TypeAssumptions.ptr_Microseconds_unfold
+  Duration.TypeAssumptions.ptr_Milliseconds_unfold
+  Duration.TypeAssumptions.ptr_Nanoseconds_unfold
+  Duration.TypeAssumptions.ptr_Seconds_unfold
+  Duration.TypeAssumptions.ptr_String_unfold
+  Duration.TypeAssumptions.ptr_format_unfold
 
 structure Location [GooseExts] where
   mk ::
@@ -2251,7 +4649,7 @@ attribute [instance] ruleKind.TypeAssumptions.underlying
 
 structure rule [GooseExts] where
   mk ::
-  kind' : _root_.Perennial.time.ruleKind
+  kind' : ruleKind
   day' : w64
   week' : w64
   mon' : w64
@@ -2281,7 +4679,7 @@ class rule.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   type_repr : go.TypeReprUnderlying rule.underlying rule
   underlying : go.UnderlyingDirectedEq rule.ty rule.underlying
   get_kind : ∀ (x : rule), go.IsGoStepPureDetTagged under (StructFieldGet rule.underlying go!"kind") #x (Val #(x.kind'))
-  set_kind : ∀ (x : rule) (y : _root_.Perennial.time.ruleKind), go.IsGoStepPureDetTagged under (StructFieldSet rule.underlying go!"kind") (PairV #x #y) (Val #(({ x with kind' := y } : rule)))
+  set_kind : ∀ (x : rule) (y : ruleKind), go.IsGoStepPureDetTagged under (StructFieldSet rule.underlying go!"kind") (PairV #x #y) (Val #(({ x with kind' := y } : rule)))
   get_day : ∀ (x : rule), go.IsGoStepPureDetTagged under (StructFieldGet rule.underlying go!"day") #x (Val #(x.day'))
   set_day : ∀ (x : rule) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet rule.underlying go!"day") (PairV #x #y) (Val #(({ x with day' := y } : rule)))
   get_week : ∀ (x : rule), go.IsGoStepPureDetTagged under (StructFieldGet rule.underlying go!"week") #x (Val #(x.week'))
@@ -2387,8 +4785,11 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   rule_instance : rule.TypeAssumptions
   fileSizeError_instance : fileSizeError.TypeAssumptions
   dataIO_instance : dataIO.TypeAssumptions
+  quote_unfold : FuncUnfold quote [] quote.impl
+  leadingInt_unfold : ∀ («bytes#tp» : go.GoType), FuncUnfold leadingInt [«bytes#tp»] (leadingInt.impl «bytes#tp»)
+  leadingFraction_unfold : FuncUnfold leadingFraction [] leadingFraction.impl
+  ParseDuration_unfold : FuncUnfold ParseDuration [] ParseDuration.impl
   Sleep_unfold : FuncUnfold Sleep [] Sleep.impl
-  syncTimer_unfold : FuncUnfold syncTimer [] syncTimer.impl
   when_unfold : FuncUnfold when [] when.impl
   newTimer_unfold : FuncUnfold newTimer [] newTimer.impl
   stopTimer_unfold : FuncUnfold stopTimer [] stopTimer.impl
@@ -2398,12 +4799,36 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   AfterFunc_unfold : FuncUnfold AfterFunc [] AfterFunc.impl
   goFunc_unfold : FuncUnfold goFunc [] goFunc.impl
   NewTicker_unfold : FuncUnfold NewTicker [] NewTicker.impl
+  fmtFrac_unfold : FuncUnfold fmtFrac [] fmtFrac.impl
+  fmtInt_unfold : FuncUnfold fmtInt [] fmtInt.impl
   subMono_unfold : FuncUnfold subMono [] subMono.impl
   Since_unfold : FuncUnfold Since [] Since.impl
   Until_unfold : FuncUnfold Until [] Until.impl
+  now_unfold : FuncUnfold now [] now.impl
+  runtimeNow_unfold : FuncUnfold runtimeNow [] runtimeNow.impl
   runtimeNano_unfold : FuncUnfold runtimeNano [] runtimeNano.impl
   runtimeIsBubbled_unfold : FuncUnfold runtimeIsBubbled [] runtimeIsBubbled.impl
+  Now_unfold : FuncUnfold Now [] Now.impl
+  unixTime_unfold : FuncUnfold unixTime [] unixTime.impl
+  Unix_unfold : FuncUnfold Unix [] Unix.impl
+  makeTimerChan_unfold : FuncUnfold makeTimerChan [] makeTimerChan.impl
+  sendTimes_unfold : FuncUnfold sendTimes [] sendTimes.impl
+  timerFunc_unfold : FuncUnfold timerFunc [] timerFunc.impl
+  checkWhen_unfold : FuncUnfold checkWhen [] checkWhen.impl
+  startTimer_unfold : FuncUnfold startTimer [] startTimer.impl
+  nextWhen_unfold : FuncUnfold nextWhen [] nextWhen.impl
+  sleepUntil_unfold : FuncUnfold sleepUntil [] sleepUntil.impl
+  stopTimerAt_unfold : FuncUnfold stopTimerAt [] stopTimerAt.impl
+  resetTimerAt_unfold : FuncUnfold resetTimerAt [] resetTimerAt.impl
+  newRuntimeTimer_unfold : FuncUnfold newRuntimeTimer [] newRuntimeTimer.impl
+  newRuntimeTicker_unfold : FuncUnfold newRuntimeTicker [] newRuntimeTicker.impl
+  runtimeTimerFire_unfold : FuncUnfold runtimeTimerFire [] runtimeTimerFire.impl
+  runtimeClockNow_unfold : FuncUnfold runtimeClockNow [] runtimeClockNow.impl
+  runtimeClockWaitUntil_unfold : FuncUnfold runtimeClockWaitUntil [] runtimeClockWaitUntil.impl
+  whenAt_unfold : FuncUnfold whenAt [] whenAt.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
+  import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
+  import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
 
 attribute [instance] Assumptions.ParseError_instance
   Assumptions.parseDurationError_instance
@@ -2428,8 +4853,11 @@ attribute [instance] Assumptions.ParseError_instance
   Assumptions.rule_instance
   Assumptions.fileSizeError_instance
   Assumptions.dataIO_instance
+  Assumptions.quote_unfold
+  Assumptions.leadingInt_unfold
+  Assumptions.leadingFraction_unfold
+  Assumptions.ParseDuration_unfold
   Assumptions.Sleep_unfold
-  Assumptions.syncTimer_unfold
   Assumptions.when_unfold
   Assumptions.newTimer_unfold
   Assumptions.stopTimer_unfold
@@ -2439,12 +4867,36 @@ attribute [instance] Assumptions.ParseError_instance
   Assumptions.AfterFunc_unfold
   Assumptions.goFunc_unfold
   Assumptions.NewTicker_unfold
+  Assumptions.fmtFrac_unfold
+  Assumptions.fmtInt_unfold
   Assumptions.subMono_unfold
   Assumptions.Since_unfold
   Assumptions.Until_unfold
+  Assumptions.now_unfold
+  Assumptions.runtimeNow_unfold
   Assumptions.runtimeNano_unfold
   Assumptions.runtimeIsBubbled_unfold
+  Assumptions.Now_unfold
+  Assumptions.unixTime_unfold
+  Assumptions.Unix_unfold
+  Assumptions.makeTimerChan_unfold
+  Assumptions.sendTimes_unfold
+  Assumptions.timerFunc_unfold
+  Assumptions.checkWhen_unfold
+  Assumptions.startTimer_unfold
+  Assumptions.nextWhen_unfold
+  Assumptions.sleepUntil_unfold
+  Assumptions.stopTimerAt_unfold
+  Assumptions.resetTimerAt_unfold
+  Assumptions.newRuntimeTimer_unfold
+  Assumptions.newRuntimeTicker_unfold
+  Assumptions.runtimeTimerFire_unfold
+  Assumptions.runtimeClockNow_unfold
+  Assumptions.runtimeClockWaitUntil_unfold
+  Assumptions.whenAt_unfold
   Assumptions.import_errors_Assumption
+  Assumptions.import_gomodel_Assumption
+  Assumptions.import_atomic_Assumption
 
 end time
 

@@ -376,7 +376,7 @@ attribute [goose_wp_simp] List.foldr_cons List.foldr_nil List.foldl_cons List.fo
 attribute [goose_wp_simp] _root_.decide_true _root_.decide_false
 
 attribute [goose_wp_simp] ne_eq not_false_eq_true not_true_eq_false Binder.BNamed.injEq
-  _root_.and_self _root_.and_true _root_.true_and _root_.and_false _root_.false_and ite_true ite_false if_true if_false
+  _root_.and_self _root_.and_true _root_.true_and _root_.and_false _root_.false_and ite_true ite_false ite_true ite_false
   Bool.false_eq_true
 
 -- Boolean negation of literals (from `GoUnOp GoNot` on a literal).
@@ -413,7 +413,7 @@ theorem subst_pf_var_eq : subst x v (Var x) = Val v := by simp [subst]
 theorem subst_pf_var_ne {y : String} (h : x ≠ y) : subst x v (Var y) = Var y := by simp [subst, h]
 theorem subst_pf_rec {f y : Binder} {e e' : Expr} (hf : BNamed x ≠ f) (hy : BNamed x ≠ y)
     (he : subst x v e = e') : subst x v (Rec f y e) = Rec f y e' := by
-  simp only [subst]; rw [if_pos ⟨hf, hy⟩, he]
+  simp only [subst]; rw [ite_eq_left ⟨hf, hy⟩, he]
 theorem subst_pf_rec_f {y : Binder} {e : Expr} : subst x v (Rec (BNamed x) y e) = Rec (BNamed x) y e := by
   simp [subst]
 theorem subst_pf_rec_y {f : Binder} {e : Expr} : subst x v (Rec f (BNamed x) e) = Rec f (BNamed x) e := by
@@ -639,6 +639,18 @@ meta register_option goose.wp.symSimpCheck : Bool := {
     result, and fail where they differ"
 }
 
+meta register_option goose.wp.accessFilter : Bool := {
+  defValue := true
+  descr := "let `wp_load`/`wp_store` skip the hypotheses for which the `Access` search \
+    certainly fails (`accessFilter`; same results, faster in large contexts)"
+}
+
+meta register_option goose.wp.accessFilterCheck : Bool := {
+  defValue := false
+  descr := "check `accessFilter`: run the `Access` search on the hypotheses it skips too, \
+    and fail if one succeeds"
+}
+
 meta register_option goose.wp.unfoldSliceLiterals : Bool := {
   defValue := false
   descr := "let `wp_pures`/`wp_auto` step slice composite literals \
@@ -650,6 +662,24 @@ meta register_option goose.wp.unfoldSliceLiterals : Bool := {
 
 section tactics
 open Lean Elab Tactic Meta Qq Iris.ProofMode
+
+/-- Whether `e` has a free variable satisfying `p`: `Expr.hasAnyFVar`, but visiting each shared
+subterm once (`Expr.findExt?`). `hasAnyFVar` and `containsFVar` walk the expression as a tree,
+which is exponential in the nesting of shared subterms: a struct value updated field by field,
+`mk (p₁ v) … x … (pₙ v)` around `v` `k` times, is a tree of `n ^ k` nodes (34 fields and 5
+updates, as `etcd-grove`'s `genFrom`: half a second per `containsFVar`, and `wp_auto` makes one
+per hypothesis and local variable). -/
+meta def exprHasAnyFVar (e : Lean.Expr) (p : FVarId → Bool) : Bool :=
+  e.hasFVar && (e.findExt? fun x =>
+    if !x.hasFVar then .done
+    else match x with
+      | .fvar fv => if p fv then .found else .done
+      | _ => .visit).isSome
+
+/-- Whether `e` contains the free variable `fv`: `Expr.containsFVar`, visiting each shared
+subterm once (`exprHasAnyFVar`). -/
+meta def exprContainsFVar (e : Lean.Expr) (fv : FVarId) : Bool :=
+  exprHasAnyFVar e (· == fv)
 
 /-- Names of the binders of a (∀-)type, in order. -/
 private meta partial def binderNames : Lean.Expr → List Name
@@ -823,7 +853,7 @@ does not (so that it is well-scoped wherever `key` is). -/
 meta def pureWpCacheInsert (key : Lean.Expr) (r : Option (Lean.Expr × Lean.Expr × Lean.Expr)) : BaseIO Unit := do
   if let some (φ, e2, inst) := r then
     let ks := (collectFVars {} key).fvarSet
-    if [φ, e2, inst].any (·.hasAnyFVar (!ks.contains ·)) then return
+    if [φ, e2, inst].any (exprHasAnyFVar · (!ks.contains ·)) then return
   pureWpCache.modify fun c => (if c.size > 10000 then {} else c).insert key r
 
 /-- The scope of the caches of `needsGooseSimp` and `synthPureWp` on this thread:
@@ -1256,7 +1286,7 @@ meta def metaSimprocsAsSym (ctx : Simp.Context) (procs : Simp.SimprocsArray) : S
 /-- The theorems `Sym.simp`'s `simpControl` reduces an `if`/`cond` with (a step `Meta.simp`
 proves unless the theorem is `rfl`; the rest of its proofs are congruence and `Eq.refl`). -/
 meta def symControlThms : NameSet := NameSet.ofList
-  [``ite_true, ``ite_false, ``dite_true, ``dite_false, ``cond_true, ``cond_false,
+  [``ite_true, ``ite_false, ``dite_true, ``dite_false, ``Bool.cond_true, ``Bool.cond_false,
    ``ite_eq_left_of_eq_true, ``ite_eq_right_of_eq_false, ``dite_eq_left_of_eq_true,
    ``dite_eq_right_of_eq_false, ``Sym.cond_cond_eq_true, ``Sym.cond_cond_eq_false,
    ``Sym.ite_cond_congr, ``Sym.dite_cond_congr, ``Sym.cond_cond_congr]
@@ -2504,6 +2534,11 @@ the name of `b` (`none` for `BAnon`) and the binder `b` itself. -/
 inductive EnvLayer where
   | ins (x : Option String) (b v : Lean.Expr)
   | del (x : Option String) (b : Lean.Expr)
+  /-- A whole run `envRun P σ₀` of distinct names (`hd : runNamesDesc P = true`), with
+  the position and value of each name in `P` (`idx`) and the run as `ins` layers
+  (`layers`, newest first, ending above `σ₀`), for the names it does not bind. -/
+  | run (idx : Std.HashMap String (Nat × Lean.Expr)) (P hd : Lean.Expr)
+      (layers : List (EnvLayer × Lean.Expr))
 
 /-- An environment: its layers (newest first, each with the environment below
 it) and the environment expression. -/
@@ -2516,6 +2551,7 @@ meta def MEnv.push (ext : Lean.Expr) (env : MEnv) (l : EnvLayer) : MEnv :=
   let σ' := match l with
     | .ins _ b v => mkApp4 (mkConst ``envInsB) ext b v env.σ
     | .del _ b => mkApp3 (mkConst ``envDel) ext b env.σ
+    | .run _ P _ _ => mkApp3 (mkConst ``envRun) ext P env.σ
   { layers := (l, env.σ) :: env.layers, σ := σ' }
 
 /-- The string literal of a binder `BNamed x`. -/
@@ -2554,6 +2590,17 @@ meta partial def envLookupPf (ext : Lean.Expr) (cache : IO.Ref (Std.HashMap (Lea
       | .del none _ =>
         let (r, p) ← envLookupPf ext cache y ye rest σ'
         pure (r, mkAppN (mkConst ``env_del_anon) #[ext, ye, σ', optE r, p])
+      | .run idx P hd runLayers =>
+        match idx[y]? with
+        | some (i, v) =>
+          -- `P[i]? = some (BNamed y, v)`, checked by the kernel (`i` steps down `P`)
+          let pairTy := mkApp2 (mkConst ``Prod [0, 0]) (mkConst ``Binder) valTy
+          let pair := mkApp4 (mkConst ``Prod.mk [0, 0]) (mkConst ``Binder) valTy
+            (mkApp (mkConst ``Binder.BNamed) ye) v
+          let hget := mkApp2 (mkConst ``Eq.refl [1]) (mkApp (mkConst ``Option [0]) pairTy)
+            (mkApp2 (mkConst ``Option.some [0]) pairTy pair)
+          pure (some v, mkAppN (mkConst ``envRun_lookup) #[ext, σ', P, ye, v, mkRawNatLit i, hd, hget])
+        | none => envLookupPf ext cache y ye (runLayers ++ rest) σ
   cache.modify (·.insert (σ, y) r)
   return r
 
@@ -2859,6 +2906,176 @@ meta def simpReduct (ext : Lean.Expr) (K : List Lean.Expr) (e2 : Lean.Expr) (kno
     let f ← withLocalDeclD `x exprTy fun x => do mkLambdaFVars #[x] (← fillExpr K x)
     return (filled, some (← mkCongrArg f p))
 
+/-! ### Array literals of composite literals
+
+`[n]T{{a, b}, {c, d}, ...}`: each element is evaluated on its own, by pure steps, to a value
+(a `PureEval`, `Golang/Theory/ArrayLit.lean`), once per *shape* of element (its machine-word
+and struct payloads abstracted, as in `synthPureWp`); the array literal then takes one step
+(`pure_wp_array_lit_lits`). Stepping through the literal's `ArraySet` chain instead simplifies
+the rest of the chain at every step: quadratic in the length of the literal. -/
+
+/-- The side condition of a pure step, solved without the proof mode: `True`, `v.isPanic =
+false` (`notPanicProof?`) and conjunctions of them. -/
+meta partial def pureSideConditionMeta? (φ : Lean.Expr) : MetaM (Option Lean.Expr) := do
+  let φ ← instantiateMVars φ
+  if φ.isConstOf ``True then return some (mkConst ``True.intro)
+  if let some (_, lhs, rhs) := φ.eq? then
+    if lhs.isAppOfArity ``Perennial.val.isPanic 2 && rhs.isConstOf ``Bool.false then
+      return ← notPanicProof? (lhs.getArg! 1)
+  if φ.isAppOfArity ``And 2 then
+    let a := φ.getArg! 0
+    let b := φ.getArg! 1
+    let some pa ← pureSideConditionMeta? a | return none
+    let some pb ← pureSideConditionMeta? b | return none
+    return some (mkApp4 (mkConst ``And.intro) a b pa pb)
+  return none
+
+/-- Evaluate the closed expression `e` by pure steps (at most `fuel`, at least one) to a value
+`v`: returns `v` and a proof of `PureEval e v` (`pureEval_step`, `pureEval_last`). The steps
+are the ones `wp_pures` would take: the outermost redex with a `PureWp` instance. -/
+meta partial def pureEvalMeta? (gs : Array Lean.Expr) (e : Lean.Expr) (fuel : Nat) :
+    MetaM (Option (Lean.Expr × Lean.Expr)) := do
+  if fuel == 0 then return none
+  let ext := gs[0]!
+  for (K, e1) in ← allEctx e do
+    let some (φ, e2, inst) ← synthPureWp gs e1 | continue
+    let some hφ ← pureSideConditionMeta? φ | return none
+    let e2 ← instantiateMVars e2
+    let (e', heq?) ← simpReduct ext K e2
+    let heq ← match heq? with
+      | some p => pure p
+      | none => mkEqRefl e'
+    let Kq := quoteEctx ext K
+    if let some v ← isGooseVal? e' then
+      let some pf ← mkAppPositional? `Perennial.pureEval_last gs
+          #[fun _ => pure φ, fun _ => pure e1, fun _ => pure e2, fun _ => pure inst,
+            fun _ => pure Kq, fun _ => pure v, fun _ => pure hφ, fun _ => pure heq]
+        | return none
+      return some (v, pf)
+    let some (v, H) ← pureEvalMeta? gs e' (fuel - 1) | return none
+    let some pf ← mkAppPositional? `Perennial.pureEval_step gs
+        #[fun _ => pure φ, fun _ => pure e1, fun _ => pure e2, fun _ => pure e', fun _ => pure inst,
+          fun _ => pure Kq, fun _ => pure v, fun _ => pure hφ, fun _ => pure heq, fun _ => pure H]
+      | return none
+    return some (v, pf)
+  return none
+
+/-- The step of an array literal whose elements are all composite literals
+(`KeyedElement none (ElementLiteralValue l)`) of the element type `t`, giving every element of
+the array, each of which evaluates purely to a value `#x` (`pureEvalMeta?`): one `PureWp` step
+to the array value (`pure_wp_array_lit_lits`, if `Golang/Theory/ArrayLit.lean` is imported).
+The evaluation is done once per shape of element: the payloads of its machine-word and struct
+values (`genericPayloads`) are abstracted, and the result instantiated for each element.
+Returns the same as `synthPureWp`. -/
+meta def arrayLitLitsPureWp? (gs : Array Lean.Expr) (e : Lean.Expr) :
+    MetaM (Option (Lean.Expr × Lean.Expr × Lean.Expr)) := do
+  unless gs.size == 8 do return none
+  let e ← whnfR e
+  let_expr Perennial.Expr.App _ f a := e | return none
+  let some fv ← isGooseVal? f | return none
+  let fv ← whnfR fv
+  let_expr Perennial.val.GoInstruction _ i := fv | return none
+  let i ← whnfR i
+  let_expr Perennial.GoInstruction.CompositeLiteral ty := i | return none
+  let ty ← whnfR ty
+  let_expr Perennial.go.GoType.ArrayType nE t := ty | return none
+  let some lv ← isGooseVal? a | return none
+  let lv ← whnfR lv
+  let_expr Perennial.val.LiteralValueV _ kvs := lv | return none
+  -- the elements' literals `l`
+  let mut ls := #[]
+  let mut l ← whnfR kvs
+  repeat
+    match_expr l with
+    | List.cons _ ke rest =>
+      let ke ← whnfR ke
+      let_expr Perennial.keyed_element.KeyedElement _ k el := ke | return none
+      unless (← whnfR k).isAppOfArity ``Option.none 1 do return none
+      let el ← whnfR el
+      let_expr Perennial.Element.ElementLiteralValue _ lit := el | return none
+      ls := ls.push lit
+      l ← whnfR rest
+    | List.nil _ => break
+    | _ => return none
+  if ls.isEmpty then return none
+  unless (← getEnv).contains `Perennial.pure_wp_array_lit_lits do return none
+  let some n ← getIntValue? nE | return none
+  unless ls.size == n.toNat && n.toNat < 2 ^ 63 do return none
+  if t.hasLooseBVars || ls.any (·.hasLooseBVars) then return none
+  let ext := gs[0]!
+  let elem (lit : Lean.Expr) : Lean.Expr :=
+    mkApp3 (mkConst ``Perennial.Expr.App) ext
+      (mkApp2 (mkConst ``Perennial.Expr.Val) ext
+        (mkApp2 (mkConst ``Perennial.val.GoInstruction) ext
+          (mkApp (mkConst ``Perennial.GoInstruction.CompositeLiteral) t)))
+      (mkApp2 (mkConst ``Perennial.Expr.LiteralValue) ext lit)
+  -- evaluate each shape of element once
+  let mut cache : Std.HashMap Lean.Expr (Lean.Expr × Lean.Expr) := {}
+  let mut xs := #[]
+  let mut pfs := #[]
+  let mut V? : Option Lean.Expr := none
+  for lit in ls do
+    let el := elem lit
+    let (payloads, isGeneric) ← genericPayloads el
+    let r? ← withLocalDeclsDND (payloads.map fun (V, _) => (`y, V)) fun ys => do
+      let el' := replaceGenericPayloads el isGeneric ys
+      let key ← mkLambdaFVars ys el'
+      if let some (v, pf) := cache[key]? then return some (v, pf, key)
+      let some (v, pf) ← pureEvalMeta? gs el' 64 | return none
+      let v ← instantiateMVars v
+      let pf ← instantiateMVars pf
+      if v.hasMVar || pf.hasMVar then return none
+      return some (← mkLambdaFVars ys v, ← mkLambdaFVars ys pf, key)
+    let some (vAbs, pfAbs, key) := r? | return none
+    cache := cache.insert key (vAbs, pfAbs)
+    let args := payloads.map (·.2)
+    let v := (vAbs.beta args).headBeta
+    let pf := pfAbs.beta args
+    -- the value is `#x`, with `x : V` for one `V`
+    let v ← whnfR v
+    unless v.isAppOfArity ``GoGlobalContext.intoVal 4 do return none
+    let V := v.getArg! 2
+    if let some V0 := V? then
+      unless V0 == V do return none
+    else V? := some V
+    xs := xs.push (v.getArg! 3)
+    pfs := pfs.push pf
+  let some V := V? | return none
+  if V.hasLooseBVars then return none
+  let some zv ← synthInstance? (mkApp (mkConst ``ZeroVal) V) | return none
+  let lsE ← mkListLit (← inferType ls[0]!) ls.toList
+  let xsE ← mkListLit V xs.toList
+  let ofDecide (d : Lean.Expr) : MetaM Lean.Expr := do
+    let inst ← synthInstance (mkApp (mkConst ``Decidable) d)
+    return mkApp3 (mkConst ``of_decide_eq_true) d inst
+      (mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true))
+  -- `List.Forall₂ R ls xs`, from the elements' `PureEval`s (`R` read off the binder's type)
+  let hel : Lean.Expr → MetaM Lean.Expr := fun d => do
+    let d ← whnfR d
+    unless d.isAppOfArity ``List.Forall₂ 5 do throwError "arrayLitLits: unexpected binder {d}"
+    let lvls := d.getAppFn.constLevels!
+    let α := d.getArg! 0
+    let β := d.getArg! 1
+    let R := d.getArg! 2
+    let mut acc := mkApp3 (mkConst ``List.Forall₂.nil lvls) α β R
+    let mut accL := mkApp (mkConst ``List.nil [0]) α
+    let mut accX := mkApp (mkConst ``List.nil [lvls[1]!]) β
+    for j in (List.range ls.size).reverse do
+      acc := mkAppN (mkConst ``List.Forall₂.cons lvls)
+        #[α, β, R, ls[j]!, xs[j]!, accL, accX, pfs[j]!, acc]
+      accL := mkApp3 (mkConst ``List.cons [0]) α ls[j]! accL
+      accX := mkApp3 (mkConst ``List.cons [lvls[1]!]) β xs[j]! accX
+    return acc
+  let some inst ← mkAppPositional? `Perennial.pure_wp_array_lit_lits gs
+      #[fun _ => pure nE, fun _ => pure t, fun _ => pure V, fun _ => pure zv, fun _ => pure lsE,
+        fun _ => pure xsE, hel, fun _ => pure kvs,
+        fun _ => mkEqRefl kvs, fun _ => mkEqRefl (mkNatLit n.toNat), ofDecide]
+    | return none
+  let iTy ← inferType inst
+  let args := iTy.getAppArgs
+  unless args.size == gs.size + 3 do return none
+  return some (args[gs.size]!, args[gs.size + 2]!, inst)
+
 /-- `(modality_laterN 1)` at the given BI. -/
 meta def laterModality {u} (prop : Q(Type u)) (bi : Q(BI $prop)) : MetaM Q(Modality $prop $prop) :=
   mkAppOptM ``modality_laterN #[some prop, some (mkNatLit 1), some bi]
@@ -2897,18 +3114,73 @@ meta partial def hypsHaveLater {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {e} (hy
     laterCache.modify fun c => (if c.size > 100000 then {} else c).insert ty b
     return b
 
+meta register_option goose.wp.laterSubtree : Bool := {
+  defValue := true
+  descr := "introduce a `▷` (the `▷` of a pure step, and the `▷ (Q -∗ Φ)` left by `wp_apply`) by \
+    transforming only the subtrees of the context that have a strippable `▷` \
+    (`iLaterIntro`, `inext_subtree`), keeping the others whole (on by default; `false` runs \
+    iris-lean's `iModAction` over the whole context, as `inext` does)"
+}
+
+/-- `▷` introduced on both sides of a `∗`: the step of `iLaterIntro` at a `∗` node of the
+context, from the proofs for its two subtrees. -/
+theorem later_sep_intro {PROP : Type _} [BI PROP] {P Q P' Q' : PROP} (h1 : P ⊢ ▷ P')
+    (h2 : Q ⊢ ▷ Q') : P ∗ Q ⊢ ▷ (P' ∗ Q') :=
+  (sep_mono h1 h2).trans later_sep.2
+
 /-- Introduce a `▷` in front of the hypotheses: `hyps ⊢ ▷ hyps'`, stripping laters
-from the hypotheses. When no hypothesis has a strippable `▷`,
-this is `later_intro` (`hyps' = hyps`), avoiding a typeclass search per
-hypothesis on every step. -/
-meta def iLaterIntro {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop)}
+from the hypotheses.
+
+iris-lean's `iModAction` (what `inext` runs) transforms every hypothesis, with a
+`modaction_*` proof and an `IntoLater` search per hypothesis, though in a large context
+almost all come out unchanged. Here a subtree of the context with no strippable `▷`
+(`hypsHaveLater`, cached per subtree) is kept whole, by `later_intro` (`O(1)`); at a `∗`
+node with a `▷` below, the two sides are done separately and joined by `later_sep_intro`;
+only a hypothesis with a strippable `▷` goes through `iModAction`. The result is the
+context `iModAction` gives on the hypotheses it would change, and the others unchanged
+(which is what `iModAction` gives on them too, up to an `IntoLater` instance on a
+hypothesis with no syntactic `▷`, which `strippableLater` does not see). The proof term is
+proportional to the number of hypotheses with a `▷` times the depth of the tree, rather than
+to the size of the context. With `goose.wp.laterSubtree` off, a context with a `▷` goes
+through `iModAction` whole. -/
+meta partial def iLaterIntro {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop)}
     (hyps : Hyps bi ehyps) : ProofModeM ((e' : Q($prop)) × Hyps bi e' × Lean.Expr) := do
   if ← hypsHaveLater hyps then
+    -- (not with metavariables in the context, where an `IntoLater` search of `iModAction` may
+    -- fail: then the whole step fails, as before)
+    if let .sep _ elhs erhs _ lhs rhs := hyps then
+      if goose.wp.laterSubtree.get (← getOptions) && !(← instantiateMVars ehyps).hasExprMVar then
+        let ⟨el', lhs', pl⟩ ← iLaterIntro lhs
+        let ⟨er', rhs', pr⟩ ← iLaterIntro rhs
+        let pf := mkAppN (mkConst ``later_sep_intro [u]) #[prop, bi, elhs, erhs, el', er', pl, pr]
+        return ⟨_, .mkSep lhs' rhs', pf⟩
     let ⟨e', hyps', pf⟩ ← iModAction (prop1 := prop) (bi1 := bi) hyps (← laterModality prop bi)
     return ⟨e', hyps', pf⟩
   -- (`▷` rather than `▷^[1]`, as in the tactic lemmas: no unfolding in the kernel)
   let pf ← mkAppOptM ``BI.later_intro #[some prop, some bi, some ehyps]
   return ⟨ehyps, hyps, pf⟩
+
+theorem tac_inext_subtree {PROP : Type _} [BI PROP] {Δ Δ' Q : PROP} (hl : Δ ⊢ ▷ Δ')
+    (h : Δ' ⊢ Q) : Δ ⊢ ▷ Q :=
+  hl.trans (later_mono h)
+
+open Lean Elab Tactic Meta Qq Iris.ProofMode in
+/-- `inext` on a goal `▷ Q`, introducing the `▷` with `iLaterIntro`: only the subtrees of the
+context with a strippable `▷` are transformed, so that the proof term does not grow with the
+size of the context (`wp_apply` runs it on the `▷ (Q -∗ Φ)` of every specification it
+applies). Fails on any goal but a syntactic `▷ Q` (`inext` handles the others), and when the
+goal or the context has a metavariable: `inext`'s `FromModal` search fails on such a goal (as
+on the continuation of a specification whose result is not determined yet), and `wp_apply`
+then leaves the `▷` in place; `inext_subtree` must not succeed where `inext` fails. -/
+elab "inext_subtree" : tactic => do
+  ProofModeM.runTactic `inext_subtree fun mvar {u, prop, bi, e, hyps, goal, ..} => do
+    let goal ← instantiateMVars goal
+    let_expr BIBase.later _ _ Q := goal | throwIPMError "inext_subtree: not a ▷ goal"
+    if goal.hasExprMVar || (← instantiateMVars e).hasExprMVar then
+      throwIPMError "inext_subtree: metavariables in the goal or the context"
+    let ⟨e', hyps', hl⟩ ← iLaterIntro hyps
+    let h ← addBIGoal hyps' Q
+    mvar.assign (mkAppN (mkConst ``tac_inext_subtree [u]) #[prop, bi, e, e', Q, hl, h])
 
 /-- Is `e` an application of a `CompositeLiteral` instruction (possibly curried)? -/
 meta def isCompositeLitApp (e : Lean.Expr) : MetaM Bool := do
@@ -2956,7 +3228,10 @@ meta def iWpPureStepFind (wp : GooseWpGoal) (failOnUnsolved : Bool)
           unless ← valApp 8 (e1'.getArg! 1) do throwError "skip"
         else
           unless (← isGooseVal? hole).isSome do throwError "skip"
-      let some (φ, e2, inst) ← synthPureWp gs e1 | throwError "no PureWp instance"
+      let r? ← match ← arrayLitLitsPureWp? gs e1 with
+        | some r => pure (some r)
+        | none => synthPureWp gs e1
+      let some (φ, e2, inst) := r? | throwError "no PureWp instance"
       -- `wp_pures`/`wp_auto` stop at slice composite literals
       -- (`go.composite_literal_slice` is not an instance): use `wp_slice_literal`
       if multi && !stepSliceLits then
@@ -3027,6 +3302,27 @@ meta register_option goose.wp.letRun : Nat := {
     (`tac_wp_let_env`); 0 disables this"
 }
 
+meta register_option goose.wp.letRunIndexed : Nat := {
+  defValue := 64
+  descr := "the minimal length of a run of `let:`s of values whose variables `wp_pures`/`wp_auto` \
+    look up by their position in the run (`envRun_lookup`) instead of binding by binding, when \
+    its names are named and increasing (`runNamesDesc`); 0 disables this"
+}
+
+/-- The names of the run are named and increasing (`runNameLt`), as `runNamesDesc` of the
+run newest first checks. -/
+meta def runNamesDescMeta (run : Array (Lean.Expr × Option String × Lean.Expr × Lean.Expr)) : Bool :=
+  let lt (a b : String) : Bool :=
+    (a.utf8ByteSize < b.utf8ByteSize) || (a.utf8ByteSize == b.utf8ByteSize && decide (a.toList < b.toList))
+  Id.run do
+    let mut prev : Option String := none
+    for (_, bl, _, _) in run do
+      let some x := bl | return false
+      if let some p := prev then
+        unless lt p x do return false
+      prev := some x
+    return true
+
 /-- A `let:` (or `;;`) of a value: `App (Rec BAnon b body) (Val v)`, possibly under a
 closedness annotation; returns `(b, name of b, v, body)`. -/
 meta def valueLet? (e : Lean.Expr) : MetaM (Option (Lean.Expr × Option String × Lean.Expr × Lean.Expr)) := do
@@ -3077,11 +3373,37 @@ meta def iWpLetRun? {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop)}
   if run.size < minRun then return none
   let ext := wp.ext
   -- the environments `σ₀ = envNil, ..., σₖ`
-  let mut env : MEnv := { layers := [], σ := mkApp (mkConst ``envNil) ext }
+  let σnil := mkApp (mkConst ``envNil) ext
+  let mut env : MEnv := { layers := [], σ := σnil }
   let mut sigmas := #[env.σ]
-  for (b, bl, v, _) in run do
-    env := env.push ext (.ins bl b v)
-    sigmas := sigmas.push env.σ
+  let indexed := run.size ≥ goose.wp.letRunIndexed.get (← getOptions) &&
+    goose.wp.letRunIndexed.get (← getOptions) != 0 && runNamesDescMeta run
+  if indexed then
+    -- `σᵢ = envRun Pᵢ envNil` with `Pᵢ` the first `i` bindings, newest first
+    -- (definitionally `envInsB bᵢ₋₁ vᵢ₋₁ σᵢ₋₁`), looked up by position (`EnvLayer.run`)
+    let pairTy := mkApp2 (mkConst ``Prod [0, 0]) (mkConst ``Binder) (mkApp (mkConst ``Perennial.val) ext)
+    let mut P := mkApp (mkConst ``List.nil [0]) pairTy
+    let mut idx : Std.HashMap String (Nat × Lean.Expr) := {}
+    let mut layers : List (EnvLayer × Lean.Expr) := []
+    let n := run.size
+    for j in [0:n] do
+      let (b, bl, v, _) := run[j]!
+      let σj := sigmas[j]!
+      layers := (.ins bl b v, σj) :: layers
+      P := mkApp3 (mkConst ``List.cons [0]) pairTy
+        (mkApp4 (mkConst ``Prod.mk [0, 0]) (mkConst ``Binder) (mkApp (mkConst ``Perennial.val) ext) b v) P
+      -- position in the final `P` (newest first)
+      if let some x := bl then idx := idx.insert x (n - 1 - j, v)
+      sigmas := sigmas.push (mkApp3 (mkConst ``envRun) ext P σnil)
+    let hd := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+    -- (`hd : runNamesDesc P = true` by `rfl`, checked by the kernel)
+    let hd ← mkExpectedTypeHint hd
+      (← mkEq (mkApp2 (mkConst ``runNamesDesc) ext P) (mkConst ``Bool.true))
+    env := { layers := [(.run idx P hd layers, σnil)], σ := sigmas[n]! }
+  else
+    for (b, bl, v, _) in run do
+      env := env.push ext (.ins bl b v)
+      sigmas := sigmas.push env.σ
   let body := run.back!.2.2.2
   let lcache ← IO.mkRef {}
   let some (body', pbody) ← substEnvPf ext lcache env body | return none
@@ -3469,7 +3791,9 @@ unsafe def hoistClosedImpl (e : Lean.Expr) (cands : Array Lean.Expr) (zs Rs : Ar
   for i' in [0:vals.size] do
     let (fvarId, v) := vals[vals.size - 1 - i']!
     if need.contains fvarId then
-      need := (collectFVars { fvarSet := need } v).fvarSet
+      -- (`need` plus `v`'s free variables; not `collectFVars { fvarSet := need } v`, which Lean
+      -- v4.37 refuses: `CollectFVars.State` gained a private field, so its constructor is private)
+      need := (collectFVars {} v).fvarIds.foldl (·.insert ·) need
   let mut lctx ← getLCtx
   let insts ← getLocalInstances
   let mut fvars := #[]
@@ -3781,11 +4105,16 @@ elab "wp_apply_post" : tactic => do
       out := out ++ [mv]; continue
     let tag ← mv.getTag
     setGoals [mv]
-    evalTactic (← `(tactic| try inext))
+    -- (`inext_subtree`: a proof term that does not grow with the context, `iLaterIntro`)
+    if goose.wp.laterSubtree.get (← getOptions) then
+      evalTactic (← `(tactic| first | inext_subtree | try inext))
+    else
+      evalTactic (← `(tactic| try inext))
     let mut solved := false
     if let [mv'] ← getGoals then
       if let some g := parseIrisGoal? (← instantiateMVars (← mv'.getType)) then
-        let goal ← whnfR (← instantiateMVars g.goal)
+        -- (in the goal's context: the goal may mention variables it introduced)
+        let goal ← mv'.withContext <| whnfR (← instantiateMVars g.goal)
         let isTriv := goal.isAppOfArity ``BIBase.emp 2 ||
           (goal.isAppOfArity ``BIBase.pure 3 && (goal.getArg! 2).isConstOf ``True)
         if isTriv then
@@ -3795,7 +4124,7 @@ elab "wp_apply_post" : tactic => do
             solved := true
         -- `True -∗ P`: drop the premise
         if goal.isAppOfArity ``BIBase.wand 4 then
-          let lhs ← whnfR (goal.getArg! 2)
+          let lhs ← mv'.withContext <| whnfR (goal.getArg! 2)
           if lhs.isAppOfArity ``BIBase.pure 3 && (lhs.getArg! 2).isConstOf ``True then
             evalTactic (← `(tactic| iintro -))
     -- keep the `wp_apply_cont` tag of the continuation
@@ -3810,6 +4139,7 @@ elab "wp_untag_cont" : tactic => do
   for g in ← getUnsolvedGoals do
     if (← g.getTag) == `wp_apply_cont then g.setTag .anonymous
 
+open Lean Elab Tactic in
 /-- `wp_apply_core lem` applies the specification `lem`
 (a Lean lemma or an Iris hypothesis, optionally specialized with
 `lem $$ spat1 spat2 ...`) to the WP goal. The conclusion of `lem` must be a WP
@@ -3820,8 +4150,17 @@ goals; a leading `▷` on a goal is stripped and trivial `True` goals are closed
 The last goal is the continuation, e.g. `∀ x, Q -∗ WP K[v] {{ Φ }}`.
 
 Unlike `wp_apply` (in `Perennial/Golang/Theory/Auto.lean`), this does no
-`isPkgInit` solving, introduction or automation. -/
-macro "wp_apply_core " pmt:pmTerm : tactic =>
-  `(tactic| focus ((wp_apply_raw $pmt) <;> wp_apply_post); wp_untag_cont)
+`isPkgInit` solving, introduction or automation. Like `wp_apply`, it runs
+without error recovery (`withNoSorry`): a failing post-processing step on one
+of the goals is an error, never an admitted goal. -/
+elab "wp_apply_core " pmt:pmTerm : tactic => do
+  let tac ← `(tactic| focus ((wp_apply_raw $pmt) <;> wp_apply_post); wp_untag_cont)
+  withNoSorry `wp_apply_core do
+    try evalTactic tac
+    catch ex =>
+      if let .internal id _ := ex then
+        if id == abortTacticExceptionId then
+          throwError "wp_apply_core: a step on one of the goals failed (aborted)"
+      throw ex
 
 end Perennial

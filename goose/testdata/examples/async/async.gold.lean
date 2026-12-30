@@ -46,11 +46,11 @@ noncomputable def UseDisk.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
-  (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.github_com.goose_lang.primitive.disk.Disk.ty go!"Barrier"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.github_com.goose_lang.primitive.async_disk.Disk.ty))) (Var "d"))) (Val #())))))
+  (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.github_com.goose_lang.primitive.async_disk.Disk.ty go!"Barrier"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.github_com.goose_lang.primitive.async_disk.Disk.ty))) (Var "d"))) (Val #())))))
   (App (Val doExecute)
   (Let "$a0" (Val #(W64 0))
   (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "v"))
-  (App (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.github_com.goose_lang.primitive.disk.Disk.ty go!"Write"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.github_com.goose_lang.primitive.async_disk.Disk.ty))) (Var "d"))) (Var "$a0")) (Var "$a1"))))))))
+  (App (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.github_com.goose_lang.primitive.async_disk.Disk.ty go!"Write"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.github_com.goose_lang.primitive.async_disk.Disk.ty))) (Var "d"))) (Var "$a0")) (Var "$a1"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "v") (Var "$r0")))))))))
   (Val #())))

@@ -5,6 +5,7 @@ public import Perennial.Proof.ProofPrelude
 public import Perennial.ManualProof.os
 public import Perennial.GeneratedProof.errors
 public import Perennial.GeneratedProof.internal.poll
+public import Perennial.GeneratedProof.internal.testlog
 public import Perennial.GeneratedProof.io.fs
 public import Perennial.GeneratedProof.sync
 public import Perennial.GeneratedProof.syscall
@@ -517,7 +518,7 @@ noncomputable instance fileWithoutReadFrom_access_load_noReadFrom (l : Loc) (v :
  by
   solve_pointsto_access_struct
 
-noncomputable instance fileWithoutReadFrom_access_store_noReadFrom (l : Loc) (v : os.fileWithoutReadFrom) (noReadFrom' : _root_.Perennial.os.noReadFrom) :
+noncomputable instance fileWithoutReadFrom_access_store_noReadFrom (l : Loc) (v : os.fileWithoutReadFrom) (noReadFrom' : os.noReadFrom) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef os.fileWithoutReadFrom go!"noReadFrom" l) v.noReadFrom' (DFrac.own 1))
       (typedPointsto (structFieldRef os.fileWithoutReadFrom go!"noReadFrom" l) noReadFrom' (DFrac.own 1))
@@ -597,7 +598,7 @@ noncomputable instance fileWithoutWriteTo_access_load_noWriteTo (l : Loc) (v : o
  by
   solve_pointsto_access_struct
 
-noncomputable instance fileWithoutWriteTo_access_store_noWriteTo (l : Loc) (v : os.fileWithoutWriteTo) (noWriteTo' : _root_.Perennial.os.noWriteTo) :
+noncomputable instance fileWithoutWriteTo_access_store_noWriteTo (l : Loc) (v : os.fileWithoutWriteTo) (noWriteTo' : os.noWriteTo) :
     AccessStrict (PROP := IProp GF)
       (typedPointsto (structFieldRef os.fileWithoutWriteTo go!"noWriteTo" l) v.noWriteTo' (DFrac.own 1))
       (typedPointsto (structFieldRef os.fileWithoutWriteTo go!"noWriteTo" l) noWriteTo' (DFrac.own 1))
