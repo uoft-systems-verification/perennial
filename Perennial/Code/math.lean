@@ -98,7 +98,9 @@ opaque MaxInt16 [GooseExts] [GoGlobalContext] : val
 
 opaque MinInt16 [GooseExts] [GoGlobalContext] : val
 
-opaque MaxInt32 [GooseExts] [GoGlobalContext] : val
+/-- 2147483647 -/
+@[reducible] noncomputable def MaxInt32 [GooseExts] [GoGlobalContext] : val :=
+  #(2147483647 : Int)
 
 opaque MinInt32 [GooseExts] [GoGlobalContext] : val
 
