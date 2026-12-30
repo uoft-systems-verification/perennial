@@ -294,6 +294,16 @@ noncomputable def Daisy.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Daisy.ty
 
+noncomputable def Type'.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.Type" [])
+
+attribute [irreducible] Type'.ty
+
+noncomputable def IntOrString.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.IntOrString" [])
+
+attribute [irreducible] IntOrString.ty
+
 noncomputable def mutexHolder.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mutexHolder" [])
 
@@ -1390,6 +1400,9 @@ noncomputable def testCountPairs [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testMiniPrintf [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMiniPrintf"
+
+noncomputable def testLocalTypeNameShadow [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLocalTypeNameShadow"
 
 noncomputable def testsUseLocks [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testsUseLocks"
@@ -3049,6 +3062,31 @@ noncomputable instance equals_unfold_Daisy [GooseExts] [GoGlobalContext] :
 
 @[reducible] noncomputable def Daisy.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType Daisy.fields)
+
+abbrev Type' [GooseExts] : Type := w64
+
+@[reducible] noncomputable def Type'.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.int64
+
+structure IntOrString [GooseExts] where
+  mk ::
+  Type' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Type'
+
+noncomputable instance IntOrString.zero_val [GooseExts] : ZeroVal IntOrString :=
+  ⟨IntOrString.mk zeroValDef⟩
+
+@[reducible] noncomputable def IntOrString.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"Type" Type'.ty)]
+
+@[irreducible] noncomputable def IntOrString.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  IntOrString.fieldsUnsealed
+
+noncomputable instance equals_unfold_IntOrString [GooseExts] [GoGlobalContext] :
+    EqualsUnfold IntOrString.fields IntOrString.fieldsUnsealed :=
+  ⟨by unfold IntOrString.fields; rfl⟩
+
+@[reducible] noncomputable def IntOrString.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType IntOrString.fields)
 
 structure mutexHolder [GooseExts] where
   mk ::

@@ -900,6 +900,30 @@ attribute [instance] Daisy.TypeAssumptions.type_repr
   Daisy.TypeAssumptions.ptr_Genus_unfold
   Daisy.TypeAssumptions.ptr_Petals_unfold
 
+class «Type».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq Type'.ty Type'.underlying
+  method_set : go.MethodSetIs Type'.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType Type'.ty) []
+
+attribute [instance] «Type».TypeAssumptions.underlying
+  «Type».TypeAssumptions.method_set
+  «Type».TypeAssumptions.ptr_method_set
+
+class IntOrString.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying IntOrString.underlying IntOrString
+  underlying : go.UnderlyingDirectedEq IntOrString.ty IntOrString.underlying
+  get_Type : ∀ (x : IntOrString), go.IsGoStepPureDetTagged under (StructFieldGet IntOrString.underlying go!"Type") #x (Val #(x.Type'))
+  set_Type : ∀ (x : IntOrString) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Type'), go.IsGoStepPureDetTagged under (StructFieldSet IntOrString.underlying go!"Type") (PairV #x #y) (Val #(({ x with Type' := y } : IntOrString)))
+  method_set : go.MethodSetIs IntOrString.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType IntOrString.ty) []
+
+attribute [instance] IntOrString.TypeAssumptions.type_repr
+  IntOrString.TypeAssumptions.underlying
+  IntOrString.TypeAssumptions.get_Type
+  IntOrString.TypeAssumptions.set_Type
+  IntOrString.TypeAssumptions.method_set
+  IntOrString.TypeAssumptions.ptr_method_set
+
 class mutexHolder.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying mutexHolder.underlying mutexHolder
   underlying : go.UnderlyingDirectedEq mutexHolder.ty mutexHolder.underlying
@@ -1992,6 +2016,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Lily_instance : Lily.TypeAssumptions
   Rose_instance : Rose.TypeAssumptions
   Daisy_instance : Daisy.TypeAssumptions
+  Type_instance : «Type».TypeAssumptions
+  IntOrString_instance : IntOrString.TypeAssumptions
   mutexHolder_instance : mutexHolder.TypeAssumptions
   LoopStruct_instance : LoopStruct.TypeAssumptions
   loopCounter_instance : loopCounter.TypeAssumptions
@@ -2267,6 +2293,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testSameLabelNested_unfold : FuncUnfold testSameLabelNested [] testSameLabelNested.impl
   testCountPairs_unfold : FuncUnfold testCountPairs [] testCountPairs.impl
   testMiniPrintf_unfold : FuncUnfold testMiniPrintf [] testMiniPrintf.impl
+  testLocalTypeNameShadow_unfold : FuncUnfold testLocalTypeNameShadow [] testLocalTypeNameShadow.impl
   testsUseLocks_unfold : FuncUnfold testsUseLocks [] testsUseLocks.impl
   testMutexLiteral_unfold : FuncUnfold testMutexLiteral [] testMutexLiteral.impl
   standardForLoop_unfold : FuncUnfold standardForLoop [] standardForLoop.impl
@@ -2604,6 +2631,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.Lily_instance
   Assumptions.Rose_instance
   Assumptions.Daisy_instance
+  Assumptions.Type_instance
+  Assumptions.IntOrString_instance
   Assumptions.mutexHolder_instance
   Assumptions.LoopStruct_instance
   Assumptions.loopCounter_instance
@@ -2879,6 +2908,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testSameLabelNested_unfold
   Assumptions.testCountPairs_unfold
   Assumptions.testMiniPrintf_unfold
+  Assumptions.testLocalTypeNameShadow_unfold
   Assumptions.testsUseLocks_unfold
   Assumptions.testMutexLiteral_unfold
   Assumptions.standardForLoop_unfold
