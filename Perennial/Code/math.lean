@@ -31,7 +31,8 @@ namespace math
 @[reducible] noncomputable def uvneginf [GooseExts] [GoGlobalContext] : val :=
   #(18442240474082181120 : Int)
 
-opaque uvone [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def uvone [GooseExts] [GoGlobalContext] : val :=
+  #(4607182418800017408 : Int)
 
 @[reducible] noncomputable def mask [GooseExts] [GoGlobalContext] : val :=
   #(2047 : Int)
@@ -42,9 +43,11 @@ opaque uvone [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def bias [GooseExts] [GoGlobalContext] : val :=
   #(1023 : Int)
 
-opaque signMask [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def signMask [GooseExts] [GoGlobalContext] : val :=
+  #(9223372036854775808 : Int)
 
-opaque fracMask [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def fracMask [GooseExts] [GoGlobalContext] : val :=
+  #(4503599627370495 : Int)
 
 opaque E [GooseExts] [GoGlobalContext] : val
 
@@ -1507,6 +1510,62 @@ noncomputable def trunc.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))
   (App (Val doExecute)
   (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")))))
+
+/-- Round returns the nearest integer, rounding half away from zero.
+
+    Special cases are:
+
+    	Round(±0) = ±0
+    	Round(±Inf) = ±Inf
+    	Round(NaN) = NaN
+
+    go: floor.go:90:6 -/
+noncomputable def Round.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.float64))) (Var "x"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.float64))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve Float64bits []))) (Val #())) (Var "$a0")))
+  (Let "bits" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoAnd go.uint))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.uint))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val shift))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val mask))))
+  (Let "e" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits"))
+  (App (App (Val (GoInstruction (FuncResolve Float64frombits []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val bias)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "e")) (Val #(W64 1022)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val uvone)))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val signMask))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "e")) (Val #(W64 1075)))))
+  (let half := #(2251799813685248 : Int);
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (App (Val (GoInstruction (GoOp GoBitClear go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val fracMask)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "e"))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val half)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "e")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "e") (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val bias)))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "e") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")))))
 
 /-- MODEL: archFloor (floor_amd64.s) is Floor on amd64; gc also compiles a
@@ -3484,6 +3543,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ceil_unfold : FuncUnfold ceil [] ceil.impl
   Trunc_unfold : FuncUnfold Trunc [] Trunc.impl
   trunc_unfold : FuncUnfold trunc [] trunc.impl
+  Round_unfold : FuncUnfold Round [] Round.impl
   archFloor_unfold : FuncUnfold archFloor [] archFloor.impl
   archCeil_unfold : FuncUnfold archCeil [] archCeil.impl
   archTrunc_unfold : FuncUnfold archTrunc [] archTrunc.impl
@@ -3524,6 +3584,7 @@ attribute [instance] Assumptions.Abs_unfold
   Assumptions.ceil_unfold
   Assumptions.Trunc_unfold
   Assumptions.trunc_unfold
+  Assumptions.Round_unfold
   Assumptions.archFloor_unfold
   Assumptions.archCeil_unfold
   Assumptions.archTrunc_unfold

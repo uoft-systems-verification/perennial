@@ -6,6 +6,9 @@ translate = [
   "Sqrt", "Float64bits", "Float64frombits", "Float32bits", "IsNaN", "IsInf", "Abs", "NaN",
   "uvnan", "mask", "shift", "bias", "MaxFloat64",
 
+  # `Round` uses `signMask` and `uvone` below unit magnitude and `fracMask` to clear fraction bits
+  "Round", "signMask", "uvone", "fracMask",
+
   # `Ceil` and `Pow` (`pow`, over `Exp`, `Log`, `Modf`, `Frexp`, `Ldexp`) with their pure-Go
   # helpers; their amd64 assembly routines are Go models ([model], below), over the portable
   # `floor`, `ceil`, `trunc`

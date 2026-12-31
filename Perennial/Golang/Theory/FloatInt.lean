@@ -1,17 +1,17 @@
 /-
 The integer and fractional parts of `float64`s, and the facts about the IEEE 754 model
-(`Perennial/Golang/Defn/Float.lean`) that the proofs of `math.Trunc`, `math.Modf`, `math.Floor`
-and `math.Ceil` need:
+(`Perennial/Golang/Defn/Float.lean`) that the proofs of `math.Trunc`, `math.Modf`, `math.Floor`,
+`math.Ceil` and `math.Round` need:
 
-* the values those functions compute (`FloatValue.trunc`, `.fract`, `.floor`, `.ceil`), exact
+* the values those functions compute (`FloatValue.trunc`, `.fract`, `.floor`, `.ceil`, `.roundAway`), exact
   on every input, signed zeros included;
 * the rationals a `float64` represents exactly (`binary64.Rep`: an integer significand below
   `2 ^ 53` times `2 ^ k`, `-1074 ≤ k ≤ 971`): rounding leaves them (`round_rep`), their encoding
   decodes back to them (`decode_of_encodes_rep`), and they are closed under `⌊·⌋`, the fractional
   part and, off the integers, `⌊·⌋ + 1`; so the subtraction `f - Trunc(f)` and `floor`'s `d + 1`
   are exact (no gradual-underflow loss: the fractional part of a `float64` is on its grid);
-* clearing the low `52 - e` bits of a `float64` of exponent `e` (`0 ≤ e < 52`) is its truncation
-  (`decode_clear_low`);
+* clearing the low `52 - e` bits for `0 ≤ e < 52` truncates (`decode_clear_low`). Adding half
+  before clearing rounds to nearest with ties away from zero (`decode_round_middle`).
 * the sign bit: a bit pattern with the same low 63 bits decodes to the same value with the
   other sign (`decode_of_low_eq`), which is `Abs` and `Copysign`.
 -/
@@ -51,6 +51,12 @@ def floor : FloatValue → FloatValue
 (`Ceil(-0.5) = -0`). -/
 def ceil : FloatValue → FloatValue
   | .finite s m => .finite s (if s then (m.floor : Rat) else (m.ceil : Rat))
+  | v => v
+
+/-- Rounding to the nearest integer, halves away from zero (Go's `math.Round`), the sign kept
+(`Round(-0.4) = -0`). -/
+def roundAway : FloatValue → FloatValue
+  | .finite s m => .finite s ((m + 1 / 2).floor : Rat)
   | v => v
 
 /-- The value with sign `b` (`Copysign`); NaN stays NaN. -/
@@ -869,5 +875,155 @@ theorem decode_add_one {d d' : w64} {a : Rat} (hd : binary64.decode d = .finite 
   rw [ite_eq_right (by grind : ¬ a + 1 < 0), decide_eq_false (by grind : ¬ a + 1 < 0),
     binary64.round_rep false hrep] at h
   exact binary64.decode_of_encodes_rep hrep h
+
+/-! ## Rounding to the nearest integer, halves away from zero -/
+
+set_option autoImplicit false
+
+/-- Below half, including subnormals, `Round` keeps just the sign bit. -/
+theorem decode_round_zero (x : w64) (h : x.toNat / 2 ^ 52 % 2 ^ 11 < 1022) :
+    binary64.decode (x &&& W64 9223372036854775808) = (binary64.decode x).roundAway := by
+  have hz := binary64.decode_copysign (W64 0) x
+  rw [show W64 0 &&& ~~~W64 9223372036854775808 = 0#64 by rfl, BitVec.zero_or, decode_zero] at hz
+  rw [hz]
+  have small (N : Nat) (k : Int) (hN : N < 2 ^ 53) (hk : k ≤ -54) :
+      ((N : Rat) * pow2 k + 1 / 2).floor = 0 := by
+    have hn : (N : Rat) < ((2 ^ 53 : Nat) : Rat) := by exact_mod_cast hN
+    have hlt := Rat.mul_lt_mul_of_pos_right hn (pow2_pos k)
+    rw [← pow2_natCast, ← pow2_add] at hlt
+    have hle := pow2_le (show ((53 : Nat) : Int) + k ≤ -1 by omega)
+    rw [show pow2 (-1) = 1 / 2 by decide +kernel] at hle
+    have h0 := Rat.mul_nonneg (Rat.natCast_nonneg (a := N)) (Format.pow2_nonneg k)
+    apply floor_eq_zero <;> grind
+  have hT : x.toNat % 2 ^ 52 < 2 ^ 52 := Nat.mod_lt _ (by decide)
+  rcases decode_cases x with ⟨hE, -⟩ | ⟨-, hd⟩ | ⟨-, -, hd⟩
+  · omega
+  all_goals rw [hd, FloatValue.roundAway, small _ _ (by omega) (by omega)]; rfl
+
+/-- A biased exponent of `1022` gives a magnitude in `[1/2, 1)`, which rounds to one. -/
+theorem decode_round_one (x : w64) (h : x.toNat / 2 ^ 52 % 2 ^ 11 = 1022) :
+    binary64.decode (x &&& W64 9223372036854775808 ||| W64 4607182418800017408) =
+      (binary64.decode x).roundAway := by
+  have ho := binary64.decode_copysign (W64 4607182418800017408) x
+  rw [show W64 4607182418800017408 &&& ~~~W64 9223372036854775808 = W64 4607182418800017408 by rfl,
+    BitVec.or_comm, decode_one] at ho
+  rw [ho, binary64.decode_normal x _ _ h rfl (by decide) (by decide), FloatValue.roundAway]
+  have hT : x.toNat % 2 ^ 52 < 2 ^ 52 := Nat.mod_lt _ (by decide)
+  have hu := (normal_lt_one_iff (E := 1022) hT).mpr (by decide)
+  generalize x.toNat % 2 ^ 52 = T at hu ⊢
+  have hl : 1 / 2 ≤ ((2 ^ 52 + T : Nat) : Rat) * pow2 (-53) := by
+    rw [show (1 : Rat) / 2 = ((2 ^ 52 : Nat) : Rat) * pow2 (-53) by decide +kernel]
+    apply Rat.mul_le_mul_of_nonneg_right _ (Format.pow2_nonneg _)
+    exact_mod_cast Nat.le_add_right _ _
+  rw [show ((1022 : Nat) : Int) - 1075 = -53 by rfl] at hu ⊢
+  rw [floor_eq_of (z := 1) (by rw [Rat.intCast_one]; grind) (by rw [Rat.intCast_one]; grind)]
+  rfl
+
+/-- At magnitude `2 ^ 52` and above the value is integral, infinite or NaN. -/
+theorem decode_round_large (x : w64) (h : 1075 ≤ x.toNat / 2 ^ 52 % 2 ^ 11) :
+    binary64.decode x = (binary64.decode x).roundAway := by
+  have ht := decode_trunc_large x h
+  cases hd : binary64.decode x with
+  | nan | inf => rfl
+  | finite s m =>
+    rw [hd, FloatValue.trunc, FloatValue.finite.injEq] at ht
+    rw [FloatValue.roundAway, Rat.add_comm, ht.2, Rat.floor_add_intCast,
+      show ((1 : Rat) / 2).floor = 0 by decide +kernel, Int.zero_add]
+
+/-- The rounded significand can reach `2 ^ 53`. In that case the carry increments the
+exponent and the trailing significand becomes zero. -/
+private theorem decode_rounded_significand (x y : w64) {E M : Nat}
+    (hE : x.toNat / 2 ^ 52 % 2 ^ 11 = E) (h1 : 1023 ≤ E) (h2 : E < 1075)
+    (hlo : 2 ^ 52 ≤ M) (hhi : M ≤ 2 ^ 53)
+    (hy : y.toNat + (2 ^ 52 + x.toNat % 2 ^ 52) = x.toNat + M) :
+    binary64.decode y = .finite x.msb ((M : Rat) * pow2 ((E : Int) - 1075)) := by
+  have hx := x.isLt
+  have hs : y.msb = x.msb := by
+    rw [Bool.eq_iff_iff, BitVec.msb_eq_true_iff_two_mul_ge, BitVec.msb_eq_true_iff_two_mul_ge]
+    omega
+  rcases Nat.eq_or_lt_of_le hhi with heq | hlt
+  · subst M
+    rw [binary64.decode_normal y (E + 1) 0 (by omega) (by omega) (by omega) (by omega), hs,
+      Nat.add_zero, ← pow2_natCast, ← pow2_natCast, ← pow2_add, ← pow2_add]
+    congr 2
+    omega
+  · rw [binary64.decode_normal y E (M - 2 ^ 52) (by omega) (by omega) (by omega) (by omega),
+      hs, Nat.add_sub_of_le hlo]
+
+/-- Adding half a unit in the integer place, then clearing the `j` fractional bits, rounds
+the magnitude to the nearest integer with halves rounded up. -/
+private theorem decode_add_half_clear (x d : w64) {E j : Nat}
+    (hE : x.toNat / 2 ^ 52 % 2 ^ 11 = E) (h1 : 1023 ≤ E) (h2 : E < 1075)
+    (hj : j = 1075 - E) (hd : d.toNat = 2 ^ (j - 1)) :
+    binary64.decode ((x + d) &&& ~~~(BitVec.ofNat 64 (2 ^ j - 1))) =
+      (binary64.decode x).roundAway := by
+  let N := 2 ^ 52 + x.toNat % 2 ^ 52
+  let M := (N + d.toNat) / 2 ^ j * 2 ^ j
+  have hN : 2 ^ 52 ≤ N ∧ N < 2 ^ 53 := by unfold N; omega
+  have hdj : d.toNat < 2 ^ j := by rw [hd]; exact Nat.pow_lt_pow_right (by decide) (by omega)
+  have hj52 : 2 ^ j ∣ 2 ^ 52 := Nat.pow_dvd_pow _ (by omega)
+  have hlo : 2 ^ 52 ≤ M := by
+    calc
+      2 ^ 52 = 2 ^ 52 / 2 ^ j * 2 ^ j := (Nat.div_mul_cancel hj52).symm
+      _ ≤ M := Nat.mul_le_mul_right _ (Nat.div_le_div_right (by omega))
+  have hhi : M ≤ 2 ^ 53 := by
+    have hdiv := Nat.div_mul_cancel (Nat.pow_dvd_pow 2 (show j ≤ 53 by omega))
+    have hq : (N + d.toNat) / 2 ^ j ≤ 2 ^ 53 / 2 ^ j := by
+      rw [Nat.div_le_iff_le_mul (Nat.two_pow_pos _), hdiv]
+      omega
+    exact Nat.le_trans (Nat.mul_le_mul_right _ hq) (Nat.le_of_eq hdiv)
+  rw [clear_low_bv]
+  -- Clearing the low `j` bits removes the same remainder from the word and its significand.
+  have hy : ((x + d) >>> j <<< j).toNat + N = x.toNat + M := by
+    have hx := x.isLt
+    have hd52 : 2 ^ j ≤ 2 ^ 52 := Nat.pow_le_pow_right (by decide) (by omega)
+    have hadd : (x + d).toNat = x.toNat + d.toNat := by
+      rw [BitVec.toNat_add, Nat.mod_eq_of_lt (by omega)]
+    rw [BitVec.toNat_shiftLeft, BitVec.toNat_ushiftRight, Nat.shiftLeft_eq, Nat.shiftRight_eq_div_pow,
+      Nat.mod_eq_of_lt (Nat.lt_of_le_of_lt (Nat.div_mul_le_self _ _) (x + d).isLt), hadd]
+    have hmod : x.toNat % 2 ^ j = N % 2 ^ j := by
+      unfold N
+      rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd hj52, Nat.zero_add, Nat.mod_mod, Nat.mod_mod_of_dvd _ hj52]
+    have heq := Nat.add_mod_eq_add_mod_right d.toNat hmod
+    have hx' := Nat.div_add_mod (x.toNat + d.toNat) (2 ^ j)
+    have hN' := Nat.div_add_mod (N + d.toNat) (2 ^ j)
+    rw [Nat.mul_comm] at hx' hN'
+    unfold M
+    omega
+  rw [decode_rounded_significand _ _ hE h1 h2 hlo hhi hy,
+    binary64.decode_normal x E _ hE rfl (by omega) (by omega), FloatValue.roundAway,
+    show (E : Int) - 1075 = -(j : Int) by omega]
+  have hhalf : (d.toNat : Rat) * pow2 (-(j : Int)) = 1 / 2 := by
+    rw [hd, ← pow2_natCast, ← pow2_add, show ((j - 1 : Nat) : Int) + -(j : Int) = -1 by omega]
+    decide +kernel
+  rw [← hhalf, ← Rat.add_mul, ← Rat.natCast_add, floor_natCast_mul_pow2_neg, intCast_natCast]
+  unfold M
+  rw [Rat.natCast_mul, Rat.mul_assoc, Rat.mul_comm ((2 ^ j : Nat) : Rat), pow2_neg_natCast_mul,
+    Rat.mul_one]
+
+/-- `Round`'s `bits += half >> e; bits &^= fracMask >> e` for unbiased exponent `0 ≤ e < 52`. -/
+theorem decode_round_middle (x : w64) (h1 : 1023 ≤ x.toNat / 2 ^ 52 % 2 ^ 11)
+    (h2 : x.toNat / 2 ^ 52 % 2 ^ 11 < 1075) :
+    let e := (x >>> W64 52 &&& W64 2047) - W64 1023
+    binary64.decode ((x + (W64 2251799813685248 >>> e)) &&& ~~~(W64 4503599627370495 >>> e)) =
+      (binary64.decode x).roundAway := by
+  intro e
+  have he : e.toNat = x.toNat / 2 ^ 52 % 2 ^ 11 - 1023 := by
+    unfold e
+    rw [BitVec.toNat_sub, exp_field, show (W64 1023).toNat = 1023 by rfl]
+    omega
+  have hmask : W64 4503599627370495 >>> e = BitVec.ofNat 64 (2 ^ (52 - e.toNat) - 1) := by
+    change BitVec.ofNat 64 (2 ^ 52 - 1) >>> e.toNat = _
+    apply BitVec.eq_of_getLsbD_eq
+    intro i hi
+    simp only [BitVec.getLsbD_ushiftRight, BitVec.getLsbD_ofNat, Nat.testBit_two_pow_sub_one]
+    grind
+  rw [hmask]
+  apply decode_add_half_clear _ _ rfl h1 h2 (by omega)
+  change (W64 2251799813685248 >>> e.toNat).toNat = _
+  rw [BitVec.toNat_ushiftRight, Nat.shiftRight_eq_div_pow,
+    show (W64 2251799813685248).toNat = 2 ^ 51 by rfl, Nat.pow_div (by omega) (by decide)]
+  congr 1
+  omega
 
 end Perennial
