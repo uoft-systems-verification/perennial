@@ -23,6 +23,7 @@ public import Perennial.Proof.math.Log2
 public import Perennial.Proof.math.Modf
 public import Perennial.Proof.math.NaN
 public import Perennial.Proof.math.Pow
+public import Perennial.Proof.math.Round
 public import Perennial.Proof.math.Signbit
 public import Perennial.Proof.math.Sqrt
 public import Perennial.Proof.math.Trunc
@@ -170,6 +171,9 @@ theorem math.wp_pow : math.pow.spec (GF := GF) (hG := hG) :=
 
 theorem math.wp_Pow : math.Pow.spec (GF := GF) (hG := hG) :=
   math.Pow.wp_proof math.wp_pow
+
+theorem math.wp_Round : math.Round.spec (GF := GF) (hG := hG) :=
+  math.Round.wp_proof math.wp_Float64bits math.wp_Float64frombits
 
 theorem math.wp_initialize' : math.initialize'.spec (GF := GF) (hG := hG) :=
   math.initialize'.wp_proof internal.gomodel.wp_initialize'
